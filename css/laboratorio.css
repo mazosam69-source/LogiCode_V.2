@@ -224,8 +224,8 @@ footer>a:last-child{color:var(--cyan)}
 
 
 /* LOGO INTRO — secuencia de entrada controlada por scroll */
-.brand-intro{height:260svh;height:260vh;position:relative;background:#07080d;isolation:isolate}
-.brand-intro-stage{height:100svh;height:100vh;position:sticky;top:0;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#191a35 0%,#0b0c16 48%,#07080d 78%);--intro-progress:0}
+.brand-intro{height:260vh;height:260svh;position:relative;background:#07080d;isolation:isolate}
+.brand-intro-stage{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#191a35 0%,#0b0c16 48%,#07080d 78%);--intro-progress:0}
 .brand-intro-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(#a9b1ff12 1px,transparent 1px),linear-gradient(90deg,#a9b1ff12 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
 .brand-intro-caption,.brand-intro-progress{position:absolute;left:clamp(22px,5vw,76px);right:clamp(22px,5vw,76px);display:flex;justify-content:space-between;color:#788096;font:9px var(--mono);letter-spacing:.16em}
 .brand-intro-caption{top:38px}
@@ -245,7 +245,7 @@ footer>a:last-child{color:var(--cyan)}
 .brand-intro-progress b i{display:block;width:calc(var(--intro-progress)*100%);height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
 .site-header{top:260vh}
 @media(max-width:600px){
- .brand-intro{height:230svh;height:230vh}
+ .brand-intro{height:230vh;height:230svh}
  .brand-intro-art{width:112vw;height:112vw;max-height:70vh}
  .brand-intro-wordmark{top:calc(50% + 27vw);font-size:14px}
  .brand-intro-wordmark small{display:none}
