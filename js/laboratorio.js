@@ -1,234 +1,316 @@
+import * as THREE from "three";
+
 (() => {
   "use strict";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const progressBar = document.querySelector("#progress-bar");
-  const welcomeTrack = document.querySelector(".welcome-track");
-  const welcomeContent = document.querySelector(".welcome-content");
-  const welcomeObject = document.querySelector(".welcome-monolith");
-  const welcomeProgress = document.querySelector("#welcome-progress");
-  const parallax = document.querySelector(".demo-parallax");
-  const reveal = document.querySelector(".demo-reveal");
-  const scrollObject = document.querySelector(".demo-scrollobject");
-  let pending = false;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const clamp = (value,min=0,max=1)=>Math.min(max,Math.max(min,value));
+  const $ = (selector,root=document)=>root.querySelector(selector);
 
-  const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
-  const sectionProgress = (element) => {
-    const rect = element.getBoundingClientRect();
-    const distance = rect.height - innerHeight;
-    return clamp(-rect.top / Math.max(1, distance));
-  };
-  function updateScroll() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(() => {
-      pending = false;
-      const maxScroll = document.documentElement.scrollHeight - innerHeight;
-      if (progressBar) progressBar.style.width = (maxScroll > 0 ? scrollY / maxScroll * 100 : 0) + "%";
-      if (welcomeTrack) {
-        const p = sectionProgress(welcomeTrack);
-        if (welcomeProgress) welcomeProgress.textContent = String(Math.round(p * 100)).padStart(2, "0") + "%";
-        if (!reduce) {
-          if (welcomeContent) {
-            welcomeContent.style.opacity = String(clamp(p * 5) * clamp((1 - p) * 5));
-            welcomeContent.style.transform = `translate3d(0,${(1-p)*38-12}px,0) scale(${.94 + p*.06})`;
-            welcomeContent.style.filter = `blur(${Math.max(0, (1-clamp(p*5))*8)}px)`;
-          }
-          if (welcomeObject) {
-            welcomeObject.style.transform = `translateY(-50%) rotateY(${-24 + p*42}deg) rotateX(${5 + p*18}deg) translate3d(0,${Math.sin(p*Math.PI*2)*45}px,0) scale(${.72 + p*.42})`;
-            welcomeObject.style.opacity = String(.3 + .7 * Math.sin(p*Math.PI));
-          }
-        }
-      }
-      if (parallax) {
-        const p = sectionProgress(parallax);
-        parallax.style.setProperty("--scroll-progress", p.toFixed(3));
-        const scene = parallax.querySelector(".parallax-scene");
-        if (scene && !reduce) scene.style.transform = `translateY(${(p-.5)*-18}px) scale(${1.03+p*.05})`;
-      }
-      if (reveal) {
-        const p = sectionProgress(reveal);
-        const art = reveal.querySelector(".reveal-art");
-        if (art && !reduce) art.style.clipPath = `inset(0 ${Math.round((1-p)*100)}% 0 0)`;
-      }
-      if (scrollObject) {
-        const p = sectionProgress(scrollObject);
-        const object = scrollObject.querySelector(".scroll-object");
-        if (object && !reduce) object.style.transform = `rotateX(${p*270-35}deg) rotateY(${p*540}deg) scale(${.65+p*.65}) translateY(${Math.sin(p*Math.PI)*-25}px)`;
-      }
-      // Cada tarjeta tiene su propio tramo de recorrido: la escena gana profundidad al entrar y salir.
-      const depthAngles = {orbita:28,cubo:18,glass:10,parallax:7,product:20,type:8,liquid:22,tilt:12,particles:8,reveal:5,tunnel:12,scrollobject:16};
-      document.querySelectorAll(".effect-card").forEach(card => {
-        const r = card.getBoundingClientRect();
-        const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
-        card.style.setProperty("--card-progress", p.toFixed(3));
-        card.style.setProperty("--card-tilt", ((p-.5)*(depthAngles[card.dataset.effect]||10)).toFixed(2)+"deg");
-        card.style.setProperty("--card-depth", (p*8).toFixed(2)+"px");
+  // Progreso global y progreso local de cada experimento.
+  const progressBar=$("#progress-bar");
+  const cards=[...document.querySelectorAll(".experiment-card")];
+  let scrollPending=false;
+  function updateScroll(){
+    if(scrollPending)return;
+    scrollPending=true;
+    requestAnimationFrame(()=>{
+      scrollPending=false;
+      const max=document.documentElement.scrollHeight-innerHeight;
+      if(progressBar)progressBar.style.width=(max>0?scrollY/max*100:0)+"%";
+      cards.forEach(card=>{
+        const rect=card.getBoundingClientRect();
+        const progress=clamp((innerHeight-rect.top)/(innerHeight+rect.height));
+        card.style.setProperty("--scroll-progress",progress.toFixed(3));
+        card.style.setProperty("--card-progress",progress.toFixed(3));
       });
     });
   }
-  addEventListener("scroll", updateScroll, {passive:true});
-  addEventListener("resize", updateScroll, {passive:true});
+  addEventListener("scroll",updateScroll,{passive:true});
+  addEventListener("resize",updateScroll,{passive:true});
   updateScroll();
 
-  // Entrada de tarjetas: se anima una sola vez y no oculta el contenido si no hay JS.
-  const cards = document.querySelectorAll(".effect-card");
-  if (!reduce && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("card-visible");
-          observer.unobserve(entry.target);
-        }
+  // Entrada progresiva sin ocultar contenido si JavaScript o el observer fallan.
+  if("IntersectionObserver" in window){
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}
       });
-    }, {threshold:.08});
-    cards.forEach(card => { card.classList.add("card-enter"); observer.observe(card); });
-  } else cards.forEach(card => card.classList.add("card-visible"));
+    },{threshold:.12});
+    cards.forEach(card=>revealObserver.observe(card));
+  }else cards.forEach(card=>card.classList.add("is-visible"));
 
-  // INTERACTION LAB / FLOATING CURSOR
-  // Controles reales por tarjeta: cada demo puede activarse y reiniciarse con ratón, toque o teclado.
-  const actionLabels = {
-    orbita:"CAMBIAR ÓRBITA", cubo:"ROTAR EL PRISMA", glass:"ACTIVAR REFLEJOS",
-    parallax:"CAMBIAR PERSPECTIVA", product:"GIRAR PRODUCTO", type:"REVELAR TEXTO",
-    liquid:"MUTAR GEOMETRÍA", tilt:"AMPLIAR PROFUNDIDAD", particles:"PULSAR ENERGÍA",
-    reveal:"ABRIR MÁSCARA", tunnel:"ENTRAR AL PORTAL", scrollobject:"CAMBIAR ÓRBITA"
-  };
-  cards.forEach(card => {
-    const demo = card.querySelector(".demo");
-    if (!demo) return;
-    const action = document.createElement("button");
-    action.type = "button";
-    action.className = "demo-action";
-    action.textContent = actionLabels[card.dataset.effect] || "INTERACTUAR";
-    action.setAttribute("aria-pressed", "false");
-    action.setAttribute("aria-label", action.textContent);
-    demo.append(action);
-    action.addEventListener("click", () => {
-      const active = demo.classList.toggle("is-engaged");
-      action.setAttribute("aria-pressed", String(active));
-      action.textContent = active ? "REINICIAR ↺" : actionLabels[card.dataset.effect];
-      action.setAttribute("aria-label", action.textContent);
-      demo.classList.remove("tap-flash");
-      void demo.offsetWidth;
-      demo.classList.add("tap-flash");
+  // Motor Three.js: bienvenida 3D real, geometría, materiales, luces y partículas.
+  function createRenderer(canvas){
+    if(!canvas) return null;
+    try{
+      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!matchMedia("(max-width:700px)").matches,powerPreference:"low-power"});
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+      renderer.setSize(canvas.clientWidth||innerWidth,canvas.clientHeight||innerHeight,false);
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.1;
+      return renderer;
+    }catch(error){
+      console.warn("WebGL no disponible para esta escena:",error);
+      return null;
+    }
+  }
+
+  function initWelcome(){
+    const canvas=$("#welcome-canvas");
+    const renderer=createRenderer(canvas);
+    if(!renderer){const fallback=$("#welcome-fallback");if(fallback)fallback.hidden=false;return;}
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(34,1,.1,100);
+    camera.position.set(0,0,8.5);
+    const root=new THREE.Group();
+    root.position.set(2.2,.05,0);
+    scene.add(root);
+
+    const crystalGeometry=new THREE.IcosahedronGeometry(1.42,2);
+    const crystalMaterial=new THREE.MeshPhysicalMaterial({
+      color:0x9d94ff,metalness:.24,roughness:.13,transmission:.48,thickness:1.1,
+      ior:1.35,clearcoat:1,clearcoatRoughness:.12,emissive:0x211b57,emissiveIntensity:.45
     });
-    // En pantallas táctiles, tocar la escena también deja una respuesta visual.
-    demo.addEventListener("pointerdown", event => {
-      if (event.target.closest(".demo-action")) return;
-      demo.style.setProperty("--touch-x", ((event.clientX-demo.getBoundingClientRect().left)/demo.clientWidth*100)+"%");
-      demo.style.setProperty("--touch-y", ((event.clientY-demo.getBoundingClientRect().top)/demo.clientHeight*100)+"%");
-      demo.classList.add("tap-flash");
-    }, {passive:true});
-    demo.addEventListener("animationend", event => {
-      if (event.animationName === "demoTapFlash") demo.classList.remove("tap-flash");
+    const crystal=new THREE.Mesh(crystalGeometry,crystalMaterial);
+    root.add(crystal);
+    const wire=new THREE.Mesh(crystalGeometry,new THREE.MeshBasicMaterial({color:0xc8c3ff,wireframe:true,transparent:true,opacity:.19}));
+    wire.scale.setScalar(1.012);root.add(wire);
+
+    const ringMaterial=new THREE.MeshStandardMaterial({color:0x8eeaf2,metalness:.75,roughness:.2,emissive:0x174e65,emissiveIntensity:.8});
+    for(let i=0;i<3;i++){
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(2.15+i*.22,.009,8,180),ringMaterial.clone());
+      ring.rotation.set(.55+i*.54,.2+i*.45,.35*i);
+      root.add(ring);
+    }
+    const coreLight=new THREE.PointLight(0xa89aff,35,12);coreLight.position.set(1.8,2.5,3);scene.add(coreLight);
+    const cyanLight=new THREE.PointLight(0x5ce9ff,20,10);cyanLight.position.set(-3,-1,2);scene.add(cyanLight);
+    scene.add(new THREE.AmbientLight(0x9ca8ff,.7));
+    const starCount=420,positions=new Float32Array(starCount*3);
+    for(let i=0;i<starCount;i++){
+      positions[i*3]=(Math.random()-.5)*18;
+      positions[i*3+1]=(Math.random()-.5)*12;
+      positions[i*3+2]=(Math.random()-.5)*9-2;
+    }
+    const starGeometry=new THREE.BufferGeometry();starGeometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+    const stars=new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xbac5ff,size:.018,transparent:true,opacity:.7}));
+    scene.add(stars);
+
+    let pointerX=0,pointerY=0,scrollProgress=0,frame=0,visible=true;
+    const welcome=$("#bienvenida");
+    welcome?.addEventListener("pointermove",event=>{
+      const rect=welcome.getBoundingClientRect();
+      pointerX=(event.clientX-rect.left)/rect.width-.5;
+      pointerY=(event.clientY-rect.top)/rect.height-.5;
+    },{passive:true});
+    function resize(){
+      const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    }
+    const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);resize();
+    function render(){
+      frame=0;if(document.hidden||!visible)return;
+      if(!reduceMotion){
+        root.rotation.y+=(pointerX*.32+scrollProgress*.35-root.rotation.y)*.035;
+        root.rotation.x+=(-pointerY*.22+Math.sin(performance.now()*.00035)*.06-root.rotation.x)*.035;
+        crystal.rotation.y+=.0025;crystal.rotation.x+=.0012;
+        stars.rotation.y+=.00008;
+      }
+      renderer.render(scene,camera);
+      frame=requestAnimationFrame(render);
+    }
+    function start(){if(!frame&&!document.hidden&&visible&&!reduceMotion)frame=requestAnimationFrame(render);else if(reduceMotion)renderer.render(scene,camera);}
+    function stop(){if(frame){cancelAnimationFrame(frame);frame=0;}}
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visible?start():stop();});
+    observer.observe(canvas);
+    addEventListener("scroll",()=>{
+      const rect=welcome.getBoundingClientRect();
+      scrollProgress=clamp(-rect.top/Math.max(1,rect.height));
+    },{passive:true});
+    document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+    start();
+  }
+
+  // Menú orbital WebGL. El canvas es visual; los botones HTML conservan navegación accesible.
+  function initSpatialMenu(){
+    const canvas=$("#menu-canvas"),renderer=createRenderer(canvas);
+    if(!renderer){const stage=$(".spatial-stage");stage?.classList.add("webgl-fallback");return;}
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(42,1,.1,80);camera.position.set(0,0,9.5);
+    const group=new THREE.Group();scene.add(group);
+    const central=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,2),new THREE.MeshPhysicalMaterial({color:0x9284ff,metalness:.4,roughness:.16,clearcoat:1,emissive:0x302070,emissiveIntensity:.8}));
+    group.add(central);
+    const halo=new THREE.Mesh(new THREE.TorusGeometry(1.35,.012,8,160),new THREE.MeshBasicMaterial({color:0x87eaf2,transparent:true,opacity:.8}));
+    halo.rotation.x=1.1;group.add(halo);
+    const outer=new THREE.Mesh(new THREE.TorusGeometry(2.45,.008,8,180),new THREE.MeshBasicMaterial({color:0x9a8aff,transparent:true,opacity:.38}));
+    outer.rotation.set(.8,.4,.3);group.add(outer);
+    scene.add(new THREE.AmbientLight(0x8794c8,.8));
+    const lightA=new THREE.PointLight(0x9c88ff,42,15);lightA.position.set(3,3,4);scene.add(lightA);
+    const lightB=new THREE.PointLight(0x56e8f5,25,12);lightB.position.set(-4,-2,3);scene.add(lightB);
+
+    const options=[
+      {id:"orbita",label:"ÓRBITA",color:0x9d8cff,geometry:new THREE.TorusKnotGeometry(.34,.12,96,12)},
+      {id:"cristal",label:"CRISTAL",color:0x8beaf2,geometry:new THREE.OctahedronGeometry(.48,1)},
+      {id:"liquido",label:"MATERIA",color:0xe39cff,geometry:new THREE.IcosahedronGeometry(.45,2)},
+      {id:"particulas",label:"ENERGÍA",color:0x88f1c9,geometry:new THREE.DodecahedronGeometry(.46,1)},
+      {id:"portal",label:"PORTAL",color:0xffc28d,geometry:new THREE.TorusGeometry(.34,.12,16,48)}
+    ];
+    const nodes=[];
+    options.forEach((option,index)=>{
+      const angle=index/options.length*Math.PI*2-Math.PI/2;
+      const node=new THREE.Group();node.position.set(Math.cos(angle)*2.35,Math.sin(angle)*2.35,Math.sin(angle*2)*.22);
+      const material=new THREE.MeshPhysicalMaterial({color:option.color,metalness:.32,roughness:.2,clearcoat:1,emissive:option.color,emissiveIntensity:.2});
+      const mesh=new THREE.Mesh(option.geometry,material);mesh.userData.optionId=option.id;node.add(mesh);
+      const haloNode=new THREE.Mesh(new THREE.SphereGeometry(.63,24,16),new THREE.MeshBasicMaterial({color:option.color,transparent:true,opacity:.055,wireframe:true}));
+      node.add(haloNode);group.add(node);nodes.push({node,mesh,option});
     });
+    const raycaster=new THREE.Raycaster();const pointer=new THREE.Vector2();
+    let down=null,dragging=false,rotationY=0,rotationX=0,manualUntil=0,frame=0,visible=true,activeIndex=0;
+    const status=$("#menu-status");
+    function resize(){
+      const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    }
+    const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);resize();
+    function selectOption(id){
+      const option=options.find(item=>item.id===id);if(!option)return;
+      activeIndex=options.indexOf(option);
+      if(status)status.textContent="ENTERING / "+option.label;
+      document.querySelectorAll("[data-menu-target]").forEach(button=>button.classList.toggle("is-active",button.dataset.menuTarget===id));
+      const target=document.getElementById(id);
+      target?.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
+    }
+    document.querySelectorAll("[data-menu-target]").forEach(button=>button.addEventListener("click",()=>selectOption(button.dataset.menuTarget)));
+    const reset=$("#menu-reset"),next=$("#menu-next");
+    reset?.addEventListener("click",()=>{rotationX=0;rotationY=0;group.rotation.set(0,0,0);if(status)status.textContent="VIEW RESET";});
+    next?.addEventListener("click",()=>selectOption(options[(activeIndex+1)%options.length].id));
+
+    canvas.addEventListener("pointerdown",event=>{
+      down={x:event.clientX,y:event.clientY,lastX:event.clientX,lastY:event.clientY,moved:false};
+      dragging=false;canvas.setPointerCapture?.(event.pointerId);
+    });
+    canvas.addEventListener("pointermove",event=>{
+      if(!down)return;
+      const dx=event.clientX-down.lastX,dy=event.clientY-down.lastY;
+      if(Math.hypot(event.clientX-down.x,event.clientY-down.y)>6){down.moved=true;dragging=true;}
+      if(dragging){
+        rotationY+=dx*.008;rotationX=clamp(rotationX+dy*.006,-.75,.75);manualUntil=performance.now()+1800;
+        group.rotation.set(rotationX,rotationY,0);
+        if(status)status.textContent="ROTATING / SPATIAL VIEW";
+      }
+      down.lastX=event.clientX;down.lastY=event.clientY;
+    },{passive:true});
+    canvas.addEventListener("pointerup",event=>{
+      if(down&&!down.moved){
+        const rect=canvas.getBoundingClientRect();
+        pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+        pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+        raycaster.setFromCamera(pointer,camera);
+        const hit=raycaster.intersectObjects(nodes.map(item=>item.mesh),false)[0];
+        if(hit?.object.userData.optionId)selectOption(hit.object.userData.optionId);
+      }
+      down=null;dragging=false;
+    });
+    canvas.addEventListener("pointercancel",()=>{down=null;dragging=false;});
+    function render(){
+      frame=0;if(document.hidden||!visible)return;
+      if(!reduceMotion){
+        if(performance.now()>manualUntil)rotationY+=.0014;
+        group.rotation.set(rotationX,rotationY,0);
+        central.rotation.x+=.002;central.rotation.y+=.003;
+        halo.rotation.z-=.002;outer.rotation.y+=.0008;
+        nodes.forEach((item,index)=>{item.mesh.rotation.x+=.003+index*.0003;item.mesh.rotation.y+=.004;item.node.position.z=Math.sin(performance.now()*.0007+index)*.12;});
+      }
+      renderer.render(scene,camera);frame=requestAnimationFrame(render);
+    }
+    function start(){if(!frame&&!document.hidden&&visible&&!reduceMotion)frame=requestAnimationFrame(render);else if(reduceMotion)renderer.render(scene,camera);}
+    function stop(){if(frame){cancelAnimationFrame(frame);frame=0;}}
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visible?start():stop();});
+    observer.observe(canvas);document.addEventListener("visibilitychange",()=>document.hidden?stop():start());start();
+  }
+
+  // Acciones de cada experimento: alternan un estado real de la demostración.
+  const labels={orbita:"CAMBIAR ÓRBITA ↗",cristal:"GIRAR CRISTAL ↗",liquido:"MUTAR MATERIA ↗",particulas:"PULSAR ENERGÍA ↗",producto:"EXPLORAR OBJETO ↗",tipografia:"DESPLAZAR TEXTO ↗",portal:"ABRIR PORTAL ↗",despiece:"SEPARAR PIEZAS ↗",scrollfilm:"REINICIAR SECUENCIA ↗"};
+  cards.forEach(card=>{
+    const visual=$(".experiment-visual",card);const action=$(".experiment-action",card);if(!visual||!action)return;
+    action.setAttribute("aria-pressed","false");
+    action.addEventListener("click",()=>{
+      const active=visual.classList.toggle("is-engaged");
+      action.setAttribute("aria-pressed",String(active));
+      action.textContent=active?"REINICIAR ↺":labels[card.dataset.effect];
+    });
+    visual.addEventListener("pointermove",event=>{
+      const rect=visual.getBoundingClientRect();
+      visual.style.setProperty("--px",((event.clientX-rect.left)/rect.width*100)+"%");
+      visual.style.setProperty("--py",((event.clientY-rect.top)/rect.height*100)+"%");
+    },{passive:true});
   });
 
-  // Cursor flotante con seguimiento suave, etiqueta contextual y pulso al hacer clic.
-  if (finePointer && !reduce) {
-    const cursor = document.createElement("div");
-    cursor.className = "floating-cursor";
-    cursor.setAttribute("aria-hidden", "true");
-    cursor.innerHTML = '<span class="cursor-core"></span><span class="cursor-label">EXPLORE</span>';
-    document.body.append(cursor);
-    let cx = innerWidth/2, cy = innerHeight/2, tx = cx, ty = cy, cursorFrame = 0;
-    const moveCursor = () => {
-      cx += (tx-cx)*.18; cy += (ty-cy)*.18;
-      cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-      if (Math.abs(tx-cx)+Math.abs(ty-cy)>.2) cursorFrame=requestAnimationFrame(moveCursor);
-      else cursorFrame=0;
-    };
-    addEventListener("pointermove", event => {
-      tx=event.clientX; ty=event.clientY;
-      if (!cursorFrame) cursorFrame=requestAnimationFrame(moveCursor);
-      const target=event.target.closest("a,button,.demo,.welcome-stage");
-      cursor.classList.toggle("is-over",!!target);
-      const label=target?.classList.contains("demo")?"DRAG / TAP":target?.tagName==="BUTTON"?"ACTIVATE":target?.tagName==="A"?"OPEN":"EXPLORE";
-      cursor.querySelector(".cursor-label").textContent=label;
-    }, {passive:true});
-    addEventListener("pointerdown",()=>cursor.classList.add("is-pressed"));
-    addEventListener("pointerup",()=>cursor.classList.remove("is-pressed"));
-    addEventListener("blur",()=>{cursor.classList.remove("is-over","is-pressed");});
-  }
-
-  // Tarjeta 3D reactiva al puntero, sin exigir hover en pantallas táctiles.
-  if (finePointer && !reduce) {
-    const demo = document.querySelector(".demo-tilt");
-    const card = demo?.querySelector(".tilt-card");
-    if (demo && card) {
-      demo.addEventListener("pointermove", event => {
-        const r = demo.getBoundingClientRect();
-        const x = (event.clientX-r.left)/r.width-.5;
-        const y = (event.clientY-r.top)/r.height-.5;
-        card.style.transform = `perspective(700px) rotateX(${-y*24}deg) rotateY(${x*28}deg) translateZ(15px)`;
-        card.style.background = `radial-gradient(circle at ${(x+.5)*100}% ${(y+.5)*100}%,#7286c9,#151d3b 72%)`;
-      });
-      demo.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-        card.style.background = "";
-      });
-    }
-    const hero = document.querySelector(".opening-object");
-    if (hero) hero.addEventListener("pointermove", event => {
-      const r = hero.getBoundingClientRect();
-      const x = (event.clientX-r.left)/r.width-.5;
-      const y = (event.clientY-r.top)/r.height-.5;
-      hero.style.transform = `rotateY(${x*9}deg) rotateX(${-y*9}deg)`;
-    });
-    if (hero) hero.addEventListener("pointerleave", () => hero.style.transform = "");
-  }
-
-  // Campo Canvas con densidad limitada y pausa fuera de pantalla.
-  const canvas = document.querySelector("#particle-demo");
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    let width = 0, height = 0, points = [], frame = 0, visible = false;
-    const pointer = {x:-999,y:-999};
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    function resize() {
-      const r = canvas.getBoundingClientRect();
-      width = r.width; height = r.height;
-      canvas.width = Math.max(1, Math.round(width*dpr));
-      canvas.height = Math.max(1, Math.round(height*dpr));
+  // Campo de partículas Canvas: interacción con puntero, pausa fuera de pantalla y DPR limitado.
+  function initParticles(){
+    const canvas=$("#particle-canvas");if(!canvas)return;
+    const ctx=canvas.getContext("2d");if(!ctx)return;
+    let width=0,height=0,points=[],frame=0,visible=false;
+    const pointer={x:-999,y:-999};
+    const dpr=Math.min(devicePixelRatio||1,1.25);
+    function resize(){
+      const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;
+      canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
       ctx.setTransform(dpr,0,0,dpr,0,0);
-      const count = Math.min(65, Math.max(25, Math.round(width/9)));
-      points = Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}));
+      const count=Math.min(70,Math.max(24,Math.floor(width/9)));
+      points=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
     }
-    function draw() {
-      frame = 0;
-      if (!visible || document.hidden || reduce) return;
+    function draw(){
+      frame=0;if(!visible||document.hidden||reduceMotion)return;
       ctx.clearRect(0,0,width,height);
-      points.forEach((p,i)=>{
+      points.forEach((p,index)=>{
         p.x+=p.vx;p.y+=p.vy;
-        if(p.x<0||p.x>width)p.vx*=-1;
-        if(p.y<0||p.y>height)p.vy*=-1;
+        if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;
         const dx=p.x-pointer.x,dy=p.y-pointer.y,distance=Math.hypot(dx,dy);
-        if(distance<110&&distance>0){p.vx+=dx/distance*.012;p.vy+=dy/distance*.012;}
-        ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,Math.PI*2);ctx.fillStyle="#a7edff";ctx.fill();
-        for(let j=i+1;j<points.length;j++){
+        if(distance<115&&distance>0){p.vx+=dx/distance*.012;p.vy+=dy/distance*.012;}
+        p.vx=clamp(p.vx,-.8,.8);p.vy=clamp(p.vy,-.8,.8);
+        ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fillStyle="#a8eaff";ctx.fill();
+        for(let j=index+1;j<points.length;j++){
           const q=points[j],d=Math.hypot(p.x-q.x,p.y-q.y);
-          if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(121,211,255,${(1-d/100)*.24})`;ctx.lineWidth=.7;ctx.stroke();}
+          if(d<105){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(132,197,255,"+((1-d/105)*.22)+")";ctx.lineWidth=.7;ctx.stroke();}
         }
       });
       frame=requestAnimationFrame(draw);
     }
-    function start(){if(visible&&!document.hidden&&!reduce&&!frame)frame=requestAnimationFrame(draw);}
+    function start(){if(visible&&!document.hidden&&!reduceMotion&&!frame)frame=requestAnimationFrame(draw);}
     function stop(){if(frame){cancelAnimationFrame(frame);frame=0;}}
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visible?start():stop();});
-    observer.observe(canvas);
-    canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;},{passive:true});
+    canvas.addEventListener("pointermove",event=>{const rect=canvas.getBoundingClientRect();pointer.x=event.clientX-rect.left;pointer.y=event.clientY-rect.top;},{passive:true});
+    canvas.addEventListener("pointerdown",event=>{const rect=canvas.getBoundingClientRect();pointer.x=event.clientX-rect.left;pointer.y=event.clientY-rect.top;},{passive:true});
     canvas.addEventListener("pointerleave",()=>{pointer.x=-999;pointer.y=-999;});
-    new ResizeObserver(resize).observe(canvas);
-    document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
-    resize();start();
+    const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);resize();
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visible?start():stop();});
+    observer.observe(canvas);document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+    if(reduceMotion){ctx.fillStyle="#8be9f2";points.forEach(p=>{ctx.fillRect(p.x,p.y,2,2);});}else start();
   }
-  // Navegación de anclas con cierre visual limpio; no secuestra el scroll nativo.
+
+  // GSAP mejora el ritmo de entrada cuando está disponible; la página sigue funcionando sin él.
+  function initMotion(){
+    if(reduceMotion||!window.gsap)return;
+    const gsap=window.gsap;
+    if(window.ScrollTrigger){gsap.registerPlugin(window.ScrollTrigger);}
+    gsap.from(".section-kicker",{opacity:0,y:16,duration:.7,stagger:.12,ease:"power2.out",scrollTrigger:{trigger:".manifesto",start:"top 85%"}});
+    gsap.from(".manifesto h2",{opacity:0,y:35,duration:1,ease:"power3.out",scrollTrigger:{trigger:".manifesto-grid",start:"top 78%"}});
+    gsap.from(".spatial-heading",{opacity:0,y:28,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".spatial-heading",start:"top 85%"}});
+    gsap.from(".experiments-intro",{opacity:0,y:30,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".experiments-intro",start:"top 85%"}});
+    gsap.from(".system-grid>div",{opacity:0,y:20,duration:.65,stagger:.12,ease:"power2.out",scrollTrigger:{trigger:".system-grid",start:"top 85%"}});
+  }
+
+  // Navegación por anclas con scroll nativo y respeto por movimiento reducido.
   document.querySelectorAll('a[href^="#"]').forEach(link=>{
     link.addEventListener("click",event=>{
-      const target=document.querySelector(link.getAttribute("href"));
-      if(!target)return;
-      event.preventDefault();
-      target.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+      const target=document.querySelector(link.getAttribute("href"));if(!target)return;
+      event.preventDefault();target.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
     });
   });
+
+  initWelcome();
+  initSpatialMenu();
+  initParticles();
+  initMotion();
 })();
