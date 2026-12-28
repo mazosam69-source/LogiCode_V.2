@@ -69,7 +69,7 @@
       .from(".orbit-node",{scale:0,opacity:0,stagger:.12,duration:.65,ease:"back.out(1.7)"},"-=.8")
       .from(".orbit",{scale:.65,opacity:0,stagger:.12,duration:1},"-=1");
 
-    gsap.to(".hero-visual",{yPercent:-18,scale:.78,rotate:9,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+    gsap.to(".hero-visual",{y:-80,scale:.78,rotate:9,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
     gsap.to(".hero-title-wrap",{yPercent:-23,opacity:.18,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
     gsap.to(".hero-sticker",{y:-95,rotation:70,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
     gsap.to(".orbit-one",{rotation:28,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
