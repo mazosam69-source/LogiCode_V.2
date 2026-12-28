@@ -231,8 +231,9 @@ footer>a:last-child{color:var(--cyan)}
 .brand-intro-caption{top:38px}
 .brand-intro-art{position:absolute;width:min(78vw,760px);height:min(78vw,760px);max-height:82vh;overflow:visible;transform:translateY(calc(var(--intro-progress)*-9vh)) scale(calc(1 - var(--intro-progress)*.24))}
 .lg-stroke,.lg-ribbon{stroke-dasharray:1;stroke-dashoffset:1}
-.lg-letter-l{stroke-dashoffset:calc(1 - clamp(var(--intro-progress)*3.1,0,1))}
-.lg-letter-g{stroke-dashoffset:calc(1 - clamp((var(--intro-progress) - .12)*3.1,0,1))}
+.lg-letter-l,.lg-letter-g{stroke-dashoffset:1;animation:lgDraw 1.45s cubic-bezier(.65,0,.25,1) forwards}
+.lg-letter-g{animation-delay:.38s}
+@keyframes lgDraw{to{stroke-dashoffset:0}}
 .lg-ribbon{stroke-dashoffset:calc(1 - clamp((var(--intro-progress) - .32)*1.75,0,1));opacity:clamp(0,(var(--intro-progress) - .25)*4,1)}
 .lg-ribbon-point{opacity:clamp(0,(var(--intro-progress) - .3)*4,1);transform:translateY(calc(var(--intro-progress)*260px))}
 .brand-intro-wordmark{position:absolute;top:calc(50% + min(34vw,290px));display:flex;gap:8px;align-items:center;font:700 clamp(15px,2vw,22px) var(--display);letter-spacing:.24em;opacity:calc(1 - clamp(var(--intro-progress)*2.8,0,1));transform:translateY(calc(var(--intro-progress)*-25px))}
