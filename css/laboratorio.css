@@ -62,3 +62,21 @@ footer{padding:30px 6vw;border-top:1px solid var(--line);display:flex;align-item
 @media(hover:none),(pointer:coarse){.floating-cursor{display:none}.demo-action{right:12px;top:12px;min-height:42px}}
 @media(max-width:600px){.demo-action{font-size:7px;padding:0 10px;min-height:42px}.demo::after{opacity:.22}}
 @media(prefers-reduced-motion:reduce){.floating-cursor{display:none}.demo-action,.demo .glass-panel,.demo .parallax-scene,.demo .type-lines,.demo .reveal-art{transition:none}.demo.tap-flash::after{animation:none}}
+
+
+/* La profundidad de cada experimento también responde al progreso de su tarjeta. */
+.demo-orbit .orbit-system{rotate:calc((var(--card-progress) - .5)*28deg)}
+.demo-cube .cube-scene{rotate:calc((var(--card-progress) - .5)*18deg)}
+.demo-glass .glass-panel{rotate:calc((var(--card-progress) - .5)*10deg)}
+.demo-parallax .parallax-scene{rotate:calc((var(--card-progress) - .5)*7deg)}
+.demo-product .product-object{rotate:calc((var(--card-progress) - .5)*20deg)}
+.demo-type .type-lines{rotate:calc((var(--card-progress) - .5)*8deg)}
+.demo-liquid .liquid-blob{rotate:calc((var(--card-progress) - .5)*22deg)}
+.demo-tilt .tilt-card{rotate:calc((var(--card-progress) - .5)*12deg)}
+.demo-particles canvas{transform:perspective(700px) rotateX(calc((var(--card-progress) - .5)*8deg)) scale(1.04)}
+.demo-reveal .reveal-frame{rotate:calc((var(--card-progress) - .5)*5deg)}
+.demo-tunnel .tunnel-space{rotate:calc((var(--card-progress) - .5)*12deg)}
+.demo-scrollobject .scroll-object{rotate:calc((var(--card-progress) - .5)*16deg)}
+@media(prefers-reduced-motion:reduce){
+  .demo-orbit .orbit-system,.demo-cube .cube-scene,.demo-glass .glass-panel,.demo-parallax .parallax-scene,.demo-product .product-object,.demo-type .type-lines,.demo-liquid .liquid-blob,.demo-tilt .tilt-card,.demo-particles canvas,.demo-reveal .reveal-frame,.demo-tunnel .tunnel-space,.demo-scrollobject .scroll-object{rotate:0deg;transform:none}
+}
