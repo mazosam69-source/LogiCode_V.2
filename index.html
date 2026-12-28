@@ -3,119 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111014">
-  <meta name="description" content="LogiCode — Portafolio creativo de diseño y desarrollo digital.">
-  <title>LogiCode® — Creative digital portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/motion.css">
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script defer src="js/main.js"></script>
+  <title>LogiCode | Páginas web y catálogos para tu negocio</title>
+  <meta name="description" content="Diseño páginas web y catálogos para negocios. Explora mis proyectos, prueba una consulta de producto y cuéntame qué necesitas.">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" href="https://mazosam69-source.github.io/LogiCode/img/logo/logicode.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/portafolio.css"
+  <link rel="stylesheet" href="css/motion.css">>
+  <script defer src="js/entradas.js"></script>
+  <script defer src="https://mazosam69-source.github.io/LogiCode/js/vendor/three.min.js"></script>
+  <script defer src="js/computador-3d.js"></script>
+  <script defer src="js/portafolio.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+  <script defer src="js/motion.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <div class="grain" aria-hidden="true"></div>
+<body id="inicio" class="motion-enabled">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <header class="floating-header">
-    <a class="wordmark" href="#inicio" aria-label="LogiCode, inicio">LOGI<span>CODE</span><sup>®</sup></a>
-    <nav class="desktop-nav" aria-label="Navegación principal">
-      <a href="#proyectos">Proyectos <i>↘</i></a>
-      <a href="#servicios">Servicios <i>↘</i></a>
-      <a href="#contacto">Contacto <i>↗</i></a>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera contenedor">
+    <a class="marca" href="#inicio">
+      <img src="https://mazosam69-source.github.io/LogiCode/img/logo/logicode.svg" width="44" height="32" alt="">LogiCode
+    </a>
+    <nav class="navegacion" aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Sobre mí</a>
     </nav>
-    <a class="availability" href="#contacto"><span></span> Disponible para proyectos</a>
-    <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span></button>
+    <a class="boton oscuro" href="#contacto">Hablemos
+      <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
   </header>
 
-  <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="hero-topline"><span>ESTUDIO DIGITAL INDEPENDIENTE</span><span>COLOMBIA · 2026</span></div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-        <div class="orbit-core"><span class="core-mark">LC</span><span class="core-name">LOGICODE<span>®</span></span><i class="core-light"></i></div>
-        <div class="orbit-node node-code"><b>&lt;/&gt;</b><small>CODE</small></div>
-        <div class="orbit-node node-cloud"><b>◈</b><small>CLOUD</small></div>
-        <div class="orbit-node node-data"><b>⌘</b><small>DATA</small></div>
-        <div class="orbit-node node-ai"><b>✳</b><small>AI</small></div>
-        <div class="orbit-crosshair"></div>
+  <main id="contenido" class="contenedor">
+    <section class="presentacion" aria-labelledby="titulo">
+      <div class="mensaje">
+        <h1 id="titulo">Páginas web y<br>catálogos para<br><em>tu negocio.</em></h1>
+        <p>Diseño y programo sitios donde tus clientes pueden ver lo que vendes y hacerte un pedido desde el celular.</p>
+        <div class="acciones">
+          <a class="boton" href="#proyectos">Ver proyectos
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+          </a>
+          <a class="enlace" href="catalogo-pro.html">Pedir cotización
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
       </div>
-      <div class="hero-title-wrap">
-        <p class="hero-kicker"><span class="asterisk">✳</span> DISEÑO CON INTENCIÓN. CÓDIGO CON CARÁCTER.</p>
-        <h1>Ideas que<br><em>dejan huella</em><span class="title-dot">.</span></h1>
-        <div class="hero-side-note"><span class="vertical-line"></span><p>Diseño y desarrollo<br>de experiencias digitales<br>que no pasan desapercibidas.</p></div>
-      </div>
-      <div class="hero-bottom">
-        <a class="round-link" href="#proyectos" aria-label="Explorar proyectos"><span>↓</span></a>
-        <p>DESLIZA PARA EXPLORAR</p>
-        <p class="hero-index">PORTAFOLIO <b>01 — 04</b></p>
-      </div>
-      <div class="hero-sticker" aria-hidden="true"><span>MAKE IT</span><b>MATTER</b><i>✳</i></div>
-    </section>
-
-    <section class="intro" aria-label="Introducción">
-      <div class="intro-label"><span>01 / MANIFIESTO</span><span>UN POCO DE NOSOTROS</span></div>
-      <div class="intro-content">
-        <p>No hacemos páginas para llenar espacio. Creamos <em>experiencias digitales</em> con personalidad, intención y detalles que hacen que cada interacción cuente.</p>
-        <span class="intro-scribble" aria-hidden="true">↗</span>
-      </div>
-    </section>
-
-    <section class="work-section" id="proyectos">
-      <div class="section-heading">
-        <div><span class="eyebrow">02 / SELECCIÓN DE TRABAJOS</span><h2>Un poco de<br><em>lo que hacemos.</em></h2></div>
-        <p>Ideas, conceptos y soluciones digitales<br>que toman forma en pantalla.</p>
-      </div>
-
-      <div class="project-gallery">
-        <a class="project-card project-large" href="#contacto" data-project="01">
-          <div class="project-image image-fashion"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1500&q=85" alt="Instalación artística con iluminación de color" loading="lazy"><span class="image-tag">DIRECCIÓN VISUAL / 01</span><span class="image-arrow">↗</span></div>
-          <div class="project-caption"><div><span>EXPERIENCIA DIGITAL</span><h3>Universos<br>visuales.</h3></div><span class="project-number">01 — 03</span></div>
-        </a>
-        <a class="project-card project-tall" href="#contacto" data-project="02">
-          <div class="project-image image-object"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=85" alt="Composición de objetos de diseño en un espacio minimalista" loading="lazy"><span class="image-tag">DISEÑO / 02</span><span class="image-arrow">↗</span></div>
-          <div class="project-caption"><div><span>IDENTIDAD & WEB</span><h3>Forma y<br>función.</h3></div><span class="project-number">02 — 03</span></div>
-        </a>
-        <a class="project-card project-wide" href="#contacto" data-project="03">
-          <div class="project-image image-architecture"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1500&q=85" alt="Arquitectura contemporánea de formas geométricas" loading="lazy"><span class="image-tag">DESARROLLO / 03</span><span class="image-arrow">↗</span></div>
-          <div class="project-caption"><div><span>PLATAFORMAS DIGITALES</span><h3>Otra forma<br>de conectar.</h3></div><span class="project-number">03 — 03</span></div>
-        </a>
-      </div>
-      <div class="gallery-foot"><span>UNA IDEA PUEDE CAMBIARLO TODO.</span><span>↘ SIGUIENTE SECCIÓN</span></div>
-    </section>
-
-    <section class="statement">
-      <div class="statement-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-      <p class="eyebrow">NO ES SOLO CÓDIGO</p>
-      <h2>La diferencia<br>está en <em>cómo se siente.</em></h2>
-      <div class="statement-bottom"><span>DISEÑO QUE SE NOTA.</span><span>TECNOLOGÍA QUE RESPONDE.</span></div>
-    </section>
-
-    <section class="services" id="servicios">
-      <div class="services-head"><span class="eyebrow">03 / LO QUE HACEMOS</span><h2>Servicios<span class="pink">.</span></h2><p>Del primer boceto al último detalle. Cada parte tiene un propósito.</p></div>
-      <div class="services-list">
-        <article class="service-row"><span class="service-no">01</span><div><h3>Diseño web</h3><p>Experiencias visuales con personalidad, pensadas para cada pantalla.</p></div><span class="service-symbol">↗</span></article>
-        <article class="service-row"><span class="service-no">02</span><div><h3>Desarrollo web</h3><p>Interfaces rápidas, funcionales y construidas con atención al detalle.</p></div><span class="service-symbol">↗</span></article>
-        <article class="service-row"><span class="service-no">03</span><div><h3>Sistemas a medida</h3><p>Herramientas digitales que simplifican procesos y conectan ideas.</p></div><span class="service-symbol">↗</span></article>
-        <article class="service-row"><span class="service-no">04</span><div><h3>Identidad digital</h3><p>Una presencia coherente que hace reconocible cada proyecto.</p></div><span class="service-symbol">↗</span></article>
+      <div class="ilustracion">
+        <div class="escenario-3d" id="escenario-computador" role="group"
+             aria-label="Computador 3D interactivo de LogiCode"
+             aria-describedby="instruccion-computador"
+             data-webgl="estatico">
+          <canvas class="lienzo-computador" id="lienzo-computador"
+                  aria-hidden="true" hidden></canvas>
+          <img class="fallback-computador" id="fallback-computador"
+               src="https://mazosam69-source.github.io/LogiCode/img/computador.webp" width="1400" height="1400"
+               alt="Computador retro beige con teclado individual, mouse y pantalla azul">
+        </div>
+        <label class="control-inclinacion" id="control-inclinacion" hidden>
+          <span>Inclinación vertical</span>
+          <input id="inclinacion-computador" type="range"
+                 min="-28" max="38" value="-5" step="1"
+                 aria-label="Ajustar inclinación vertical del computador">
+        </label>
+        <p class="instruccion-360" id="instruccion-computador" role="status">
+          Vista estática del computador. Si WebGL está disponible, podrás girarlo.
+        </p>
       </div>
     </section>
 
-    <section class="contact" id="contacto">
-      <div class="contact-top"><span class="eyebrow">04 / HABLEMOS</span><span>¿TIENES ALGO EN MENTE?</span></div>
-      <h2>Hagamos<br><em>que pase.</em><span>↗</span></h2>
-      <div class="contact-bottom"><p>Cuéntanos tu idea.<br>Nosotros ponemos lo demás.</p><a class="contact-button" href="mailto:hola@logicode.dev">INICIAR UN PROYECTO <span>↗</span></a></div>
-      <div class="contact-orb" aria-hidden="true"></div>
+    <section id="proyectos" class="seccion" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos">Proyectos</h2>
+      <div class="galeria">
+        <article data-entrada="0">
+          <a class="proyecto" href="https://mazosam69-source.github.io/DotacionesIndustrialesMF/">
+            <div class="vista industrial" aria-hidden="true">
+              <img src="https://mazosam69-source.github.io/LogiCode/img/dotacion.webp" width="1500" height="750" alt="" loading="lazy">
+              <span>Dotaciónes<br><b>industriales</b></span>
+            </div>
+            <div class="ficha">
+              <p class="rotulo">Landing Page · Vista adaptada</p>
+              <h3>Dotaciónes industriales</h3>
+              <p>Solicite una página Web estatica para impulsar las ventas de su negoció, Digitalizar su tienda, Permitir saber donde esta ubicado o lo que necesite su local.</p>
+              <span class="enlace">Ver proyecto ↗</span>
+            </div>
+          </a>
+        </article>
+        <article data-entrada="1">
+          <a class="proyecto" href="https://mazosam69-source.github.io/CANELA/Login/index.html">
+            <div class="vista panel">
+              <img src="https://mazosam69-source.github.io/LogiCode/img/canela.webp" width="1265" height="816" alt="Panel de CANELA con el inventario aún sin conectar" loading="lazy">
+            </div>
+            <div class="ficha">
+              <p class="rotulo">Inventario · En construcción</p>
+              <h3>CANELA</h3>
+              <p>Estoy desarrollando un inventario para restaurantes. Ya diseñé el panel y el modelo de datos. Falta conectarlos para consultar existencias y vencimientos.</p>
+              <span class="enlace">Ver proyecto ↗</span>
+            </div>
+          </a>
+        </article>
+        <article data-entrada="2">
+          <a class="proyecto" href="https://mazosam69-source.github.io/CATALOGOPRO/catalogo-pro.html">
+            <div class="vista catalogo-pro" aria-hidden="true">
+              <div class="prototipo">
+                <div class="prototipo-cabecera">
+                  <span>CATÁLOGO PRO</span>
+                  <b>Carrito 0</b>
+                </div>
+                <div class="prototipo-portada">
+                  <div class="prototipo-presentacion">
+                    <span>NUEVA COLECCIÓN · 2026</span>
+                    <strong>Estilo que<br>deja huella.</strong>
+                  </div>
+                  <div class="prototipo-oferta">
+                    <span>Selección semanal</span>
+                    <strong>30% OFF</strong>
+                  </div>
+                </div>
+                <div class="prototipo-categorias">
+                  <b>Todos</b><span>Camisas</span><span>Jeans</span><span>Calzado</span>
+                </div>
+                <div class="prototipo-productos">
+                  <strong>Productos</strong>
+                  <span>Filtros por talla, color y precio</span>
+                </div>
+              </div>
+            </div>
+            <div class="ficha">
+              <p class="rotulo">Catálogo de moda · Tienda en línea</p>
+              <h3>Catálogo Pro</h3>
+              <p>Solicite una pagina web Interactiva para su negocio de ropa, comida, spa, calzado, etc. con filtros por categoría, precio, disponibilidad, talla y color, además de carrito de compra.</p>
+              <span class="enlace">Ver proyecto ↗</span>
+            </div>
+          </a>
+        </article>
+      </div>
+      <article id="catalogos" class="demostracion" data-entrada="0">
+        <div>
+          <p class="rotulo">Demostración interactiva</p>
+          <h3>Catálogo de LogiCode</h3>
+          <p>En los catálogos de ropa trabajé con tallas, colores y carritos de compra. Aquí puedes probar el buscador y armar una lista con mis servicios para pedir una cotización por correo.</p>
+        </div>
+        <a class="boton oscuro" href="catalogo-pro.html">Armar una cotización ↗</a>
+      </article>
+    </section>
+
+    <section id="servicios" class="seccion columnas" aria-labelledby="titulo-servicios">
+      <div>
+        <h2 id="titulo-servicios">Servicios</h2>
+        <a class="enlace" href="catalogo-pro.html">Armar mi cotización ↗</a>
+      </div>
+      <div class="servicios">
+        <details open>
+          <summary>Páginas para negocios</summary>
+          <p>Si siempre te preguntan qué haces y dónde pueden ver tu trabajo, te preparo una página con tus servicios, fotos y una forma directa de contactarte.</p>
+        </details>
+        <details>
+          <summary>Catálogos y pedidos</summary>
+          <p>Si envías las mismas fotos por chat todos los días, puedo reunirlas en un catálogo. Tu cliente filtra, elige y te pasa el pedido por WhatsApp.</p>
+        </details>
+        <details>
+          <summary>Ajustes para celular</summary>
+          <p>Si tu página ya existe, puedo revisar contigo dónde se corta un texto, qué fotos tardan en cargar o qué botones cuestan tocar y corregir esos detalles.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="nosotros" class="seccion columnas" aria-labelledby="titulo-personal">
+      <h2 id="titulo-personal">Sobre mí</h2>
+      <div class="personal">
+        <p>LogiCode es el nombre con el que firmo mis proyectos. Empecé escribiendo HTML a mano. Hoy, antes de abrir el editor, me pregunto qué vino a buscar la persona que entra a la página.</p>
+        <p>En un catálogo, puede ser encontrar una talla. En CANELA, saber qué lote está por vencer. Eso me ayuda a decidir qué va primero en la pantalla.</p>
+        <p>Trabajo con HTML, CSS y JavaScript. Para CANELA también he usado MySQL.</p>
+        <details>
+          <summary>Otras ideas en las que estoy trabajando</summary>
+          <p><strong>Agenda para barberías · En diseño.</strong> Estoy definiendo cómo elegir un barbero y calcular los horarios disponibles según la duración de cada corte.</p>
+          <p><strong>Menú interactivo · Idea.</strong> Me gustaría que al escanear un QR se pudiera explorar un plato en 3D y acercarse a cada ingrediente.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">¿Qué tienes <em>en mente?</em></h2>
+      <p>Cuéntame qué vendes y qué te gustaría que tus clientes pudieran hacer en tu página.</p>
+      <div class="acciones">
+        <a class="correo" href="mailto:softwarelogicode@gmail.com">softwarelogicode@gmail.com</a>
+        <button type="button" id="copiar-correo" hidden>Copiar correo</button>
+      </div>
+      <p role="status" id="aviso"></p>
+      <!-- Pendiente editar dirección. Pendiente editar número de teléfono y WhatsApp.
+           Pendiente editar ciudad y horario de atención. Publicar solo con autorización. -->
     </section>
   </main>
-
-  <footer class="site-footer">
-    <a class="wordmark" href="#inicio">LOGI<span>CODE</span><sup>®</sup></a>
-    <span>DISEÑADO CON INTENCIÓN · © <span id="year"></span></span>
-    <a href="#inicio">VOLVER ARRIBA ↑</a>
+  <footer class="pie contenedor">
+    <a class="marca" href="#inicio"><img src="https://mazosam69-source.github.io/LogiCode/img/logo/logicode.svg" width="44" height="32" alt="">LogiCode</a>
+    <a class="volver" href="#inicio">Volver arriba ↑</a>
   </footer>
-  <div class="cursor-dot" aria-hidden="true"></div>
 </body>
 </html>
