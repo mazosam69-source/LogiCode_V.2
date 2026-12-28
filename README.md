@@ -1,28 +1,29 @@
 # LogiCode V.2
 
-Nueva versión de la experiencia web de LogiCode. Este repositorio se desarrolla de forma independiente: el repositorio original `mazosam69-source/LogiCode` se consulta como referencia y no se modifica.
+Segunda versión independiente del sitio original de LogiCode. La estructura, el contenido, los textos, la paleta, las tipografías y la composición del portafolio se trasladaron desde el sitio original para conservar su identidad visual. El repositorio original no se modifica.
 
 ## Tecnologías
-- HTML semántico, CSS responsive y JavaScript.
-- GSAP 3 + ScrollTrigger para coreografía de entrada y animaciones ligadas al desplazamiento.
-- CSS 3D para la órbita de marca, objetos tecnológicos flotantes, perspectiva y profundidad.
-- Tipografías DM Mono, DM Sans y Manrope.
+- HTML semántico y CSS responsive.
+- Tipografías originales DM Sans y Fraunces.
+- Three.js para el computador 3D interactivo que ya tenía el portafolio.
+- GSAP + ScrollTrigger para entradas, profundidad, parallax y animaciones vinculadas al desplazamiento.
+- CSS 3D para perspectiva, órbitas, volumen, iluminación y sombras.
 
-## Dirección de movimiento
-La experiencia combina dos referencias estudiadas: el hero 3D, la iluminación, las entradas escalonadas y la profundidad del proyecto Awwwards Portfolio; y el enfoque de narrativa reversible controlada por scroll de Cinematic Scroll. La implementación se adapta a la identidad y contenido de LogiCode, sin copiar sus marcas ni sus recursos.
+## Archivos principales
+- `index.html`: portafolio original trasladado, con su contenido y secciones.
+- `catalogo-pro.html`: catálogo y cotización originales.
+- `css/base.css` y `css/portafolio.css`: estilos originales.
+- `css/motion.css`: capa adicional de profundidad 3D y efectos cinematográficos.
+- `js/computador-3d.js`: escena interactiva original del computador.
+- `js/entradas.js` y `js/portafolio.js`: interacciones originales.
+- `js/motion.js`: animaciones GSAP y ScrollTrigger.
+- Las imágenes, el logotipo, las fuentes y el archivo Three.js se sirven desde los recursos del repositorio original para mantenerlos idénticos sin duplicar binarios.
 
-## Estructura
-- `index.html`: contenido, navegación y escena orbital.
-- `css/style.css`: estilos base y responsive.
-- `css/motion.css`: capa visual 3D, iluminación y transiciones.
-- `js/main.js`: interacciones, GSAP y ScrollTrigger.
-- `img/logicode.svg`: marca SVG.
+## Movimiento y apariencia
+Se conserva el fondo claro, el azul original `#164bdf`, la tipografía DM Sans/Fraunces, el contenido, la navegación y las tarjetas del portafolio. La nueva capa añade perspectiva marcada, órbitas tridimensionales, sombras, iluminación azul, elevación de tarjetas, parallax del computador y animaciones de entrada y scroll.
 
 ## Desarrollo
-Abre `index.html` con un servidor local (por ejemplo, Live Server). GSAP y ScrollTrigger se cargan desde CDN; para ver las animaciones se necesita conexión a internet. Si el navegador no carga GSAP, el contenido sigue siendo accesible.
+Abre `index.html` con un servidor local (por ejemplo, Live Server). GSAP, ScrollTrigger y Three.js se cargan desde CDN/recursos públicos, por lo que se necesita conexión a internet para las animaciones y recursos remotos.
 
-## Accesibilidad y rendimiento
-Se respeta `prefers-reduced-motion`, se simplifica la composición en pantallas pequeñas y se desactiva el cursor personalizado en dispositivos táctiles. La escena 3D principal está construida con CSS para evitar exigir WebGL en equipos modestos.
-
-## Estado
-Integrada la órbita 3D de marca, los nodos de tecnología, la entrada coreografiada, el desplazamiento con parallax, el progreso de lectura y las transiciones GSAP en proyectos, servicios y contacto. Pendiente de validación visual en navegadores y dispositivos físicos.
+## Accesibilidad y validación
+Se respeta `prefers-reduced-motion`. El computador mantiene su alternativa estática cuando WebGL no está disponible. Se verificaron los enlaces principales, la inclusión de scripts y hojas de estilo, y el balance de llaves CSS/JS. Falta una revisión visual real en navegador y dispositivos físicos.
