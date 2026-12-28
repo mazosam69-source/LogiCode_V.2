@@ -25,12 +25,15 @@ No es un portafolio comercial. La bienvenida de ejemplo usa el nombre ficticio �
 - Máscara cinematográfica vinculada al scroll.
 - Portal de profundidad con marcos 3D.
 - Objeto tridimensional controlado por scroll, reversible al subir.
+- Cursor flotante contextual para escritorio, con etiqueta que cambia según el elemento explorado.
+- Controles de activación y reinicio en las doce tarjetas; cada botón modifica el comportamiento visual de su experimento.
+- Respuesta visual al toque y profundidad 3D en cada tarjeta según su progreso de scroll.
 
 ## Archivos principales
 
 - `index.html`: recorrido completo de una sola página y las doce demostraciones.
 - `css/laboratorio.css`: identidad visual, tarjetas, geometría 3D, responsive y movimiento reducido.
-- `js/laboratorio.js`: bienvenida vinculada al scroll, parallax, revelado, objeto controlado por scroll, Canvas y tilt.
+- `js/laboratorio.js`: bienvenida vinculada al scroll, progreso 3D por tarjeta, controles de interacción, cursor flotante, parallax, revelado, objeto controlado por scroll, Canvas y tilt.
 
 Los experimentos anteriores del catálogo independiente se conservan en sus archivos separados.
 
@@ -55,6 +58,8 @@ El nombre es texto HTML, no una imagen, por lo que se puede cambiar libremente.
 ## Criterios técnicos
 
 - El scroll del navegador sigue siendo nativo; no se captura ni se bloquea.
+- Cada tarjeta tiene un control para activar y reiniciar una variación visual específica.
+- El cursor flotante solo aparece en equipos con puntero fino; en móvil se priorizan los controles táctiles.
 - La escena sticky y las transformaciones avanzan y retroceden con el scroll.
 - Las reacciones al cursor se limitan a dispositivos con puntero fino.
 - Canvas limita el DPR, pausa cuando no está visible y respeta la pestaña oculta.
