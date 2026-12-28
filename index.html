@@ -3,201 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LogiCode | Páginas web y catálogos para tu negocio</title>
-  <meta name="description" content="Diseño páginas web y catálogos para negocios. Explora mis proyectos, prueba una consulta de producto y cuéntame qué necesitas.">
-  <meta name="theme-color" content="#faf9f5">
-  <link rel="icon" href="https://mazosam69-source.github.io/LogiCode/img/logo/logicode.svg">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/portafolio.css">
-  <link rel="stylesheet" href="css/motion.css">
-  <script defer src="js/entradas.js"></script>
-  <script defer src="https://mazosam69-source.github.io/LogiCode/js/vendor/three.min.js"></script>
-  <script defer src="js/computador-3d.js"></script>
-  <script defer src="js/portafolio.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
-  <script defer src="js/motion.js"></script>
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Laboratorio de efectos web: experimentos 3D, scroll cinematográfico, tipografía cinética, partículas y microinteracciones reutilizables.">
+  <title>LogiCode Lab — Laboratorio de efectos visuales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/laboratorio.css">
+  <script defer src="js/laboratorio.js"></script>
 </head>
-<body id="inicio" class="motion-enabled">
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
-  <header class="cabecera contenedor">
-    <a class="marca" href="#inicio">
-      <img src="https://mazosam69-source.github.io/LogiCode/img/logo/logicode.svg" width="44" height="32" alt="">LogiCode
-    </a>
-    <nav class="navegacion" aria-label="Principal">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#nosotros">Sobre mí</a>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="LogiCode Lab, inicio"><span class="mark">L<span>/</span></span> LOGICODE <small>LAB</small></a>
+    <nav aria-label="Navegación principal">
+      <a href="#experimentos">Experimentos</a><a href="#escena">Cinemática</a><a href="#metodo">El laboratorio</a>
     </nav>
-    <a class="boton oscuro" href="#contacto">Hablemos
-      <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-    </a>
+    <a class="top-cta" href="#experimentos">Explorar efectos <span>↘</span></a>
   </header>
 
-  <main id="contenido" class="contenedor">
-    <section class="presentacion" aria-labelledby="titulo">
-      <div class="mensaje">
-        <h1 id="titulo">Páginas web y<br>catálogos para<br><em>tu negocio.</em></h1>
-        <p>Diseño y programo sitios donde tus clientes pueden ver lo que vendes y hacerte un pedido desde el celular.</p>
-        <div class="acciones">
-          <a class="boton" href="#proyectos">Ver proyectos
-            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
-          </a>
-          <a class="enlace" href="catalogo-pro.html">Pedir cotización
-            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-          </a>
-        </div>
+  <main id="top">
+    <section class="hero">
+      <canvas id="particle-field" aria-hidden="true"></canvas>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> CREATIVE DEVELOPMENT / EXPERIMENTAL WEB</p>
+        <h1>La web también<br>puede <em>sentirse.</em></h1>
+        <p class="hero-lead">Un espacio para experimentar con profundidad, movimiento, luz e interacción. Efectos que no se quedan en una captura: se exploran, se manipulan y se reutilizan.</p>
+        <div class="hero-actions"><a class="pill-button magnetic" href="#experimentos">Entrar al laboratorio <b>↘</b></a><span class="hero-note">01 — 09 / PRIMERA COLECCIÓN</span></div>
       </div>
-      <div class="ilustracion">
-        <div class="escenario-3d" id="escenario-computador" role="group"
-             aria-label="Computador 3D interactivo de LogiCode"
-             aria-describedby="instruccion-computador"
-             data-webgl="estatico">
-          <canvas class="lienzo-computador" id="lienzo-computador"
-                  aria-hidden="true" hidden></canvas>
-          <img class="fallback-computador" id="fallback-computador"
-               src="https://mazosam69-source.github.io/LogiCode/img/computador.webp" width="1400" height="1400"
-               alt="Computador retro beige con teclado individual, mouse y pantalla azul">
-        </div>
-        <label class="control-inclinacion" id="control-inclinacion" hidden>
-          <span>Inclinación vertical</span>
-          <input id="inclinacion-computador" type="range"
-                 min="-28" max="38" value="-5" step="1"
-                 aria-label="Ajustar inclinación vertical del computador">
-        </label>
-        <p class="instruccion-360" id="instruccion-computador" role="status">
-          Vista estática del computador. Si WebGL está disponible, podrás girarlo.
-        </p>
+      <div class="hero-art" aria-label="Esfera tridimensional abstracta con anillos luminosos">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="planet"><div class="planet-shine"></div><div class="planet-cut"></div></div>
+        <span class="art-label label-top">DEPTH / 001</span><span class="art-label label-bottom">INTERACTIVE OBJECT</span>
+        <span class="cross cross-one">+</span><span class="cross cross-two">✳</span>
       </div>
+      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>BOGOTÁ / COLOMBIA · 2026</span></div>
     </section>
 
-    <section id="proyectos" class="seccion" aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos">Proyectos</h2>
-      <div class="galeria">
-        <article data-entrada="0">
-          <a class="proyecto" href="https://mazosam69-source.github.io/DotacionesIndustrialesMF/">
-            <div class="vista industrial" aria-hidden="true">
-              <img src="https://mazosam69-source.github.io/LogiCode/img/dotacion.webp" width="1500" height="750" alt="" loading="lazy">
-              <span>Dotaciónes<br><b>industriales</b></span>
-            </div>
-            <div class="ficha">
-              <p class="rotulo">Landing Page · Vista adaptada</p>
-              <h3>Dotaciónes industriales</h3>
-              <p>Solicite una página Web estatica para impulsar las ventas de su negoció, Digitalizar su tienda, Permitir saber donde esta ubicado o lo que necesite su local.</p>
-              <span class="enlace">Ver proyecto ↗</span>
-            </div>
-          </a>
+    <section class="intro-strip">
+      <span class="eyebrow">NO ES UN PORTAFOLIO.</span>
+      <p>Es una colección viva de recursos visuales: <strong>probar → entender → extraer → reutilizar.</strong></p>
+    </section>
+
+    <section class="library section-wrap" id="experimentos">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / EFFECT LIBRARY</p><h2>Explora los <em>efectos.</em></h2></div>
+        <p class="section-desc">Cada experimento tiene una intención, una demostración y una base de código independiente. Filtra, juega y encuentra piezas para tus próximos proyectos.</p>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar efectos">
+          <button class="filter active" data-filter="all" aria-pressed="true">Todos <span>09</span></button>
+          <button class="filter" data-filter="3d" aria-pressed="false">3D</button>
+          <button class="filter" data-filter="scroll" aria-pressed="false">Scroll</button>
+          <button class="filter" data-filter="type" aria-pressed="false">Tipografía</button>
+          <button class="filter" data-filter="ui" aria-pressed="false">Interacción</button>
+          <button class="filter" data-filter="canvas" aria-pressed="false">Canvas</button>
+        </div>
+        <label class="search-box"><span>⌕</span><input id="effect-search" type="search" placeholder="Buscar efecto..." aria-label="Buscar efecto"></label>
+      </div>
+
+      <div class="effect-grid" id="effect-grid">
+        <article class="effect-card wide" data-category="3d" data-name="orbita objeto 3d esfera">
+          <div class="preview preview-orbit" data-demo="orbit">
+            <div class="mini-orbit o1"></div><div class="mini-orbit o2"></div><div class="mini-orbit o3"></div><div class="mini-sphere"></div>
+            <span class="preview-tag">CSS 3D / PERSPECTIVE</span><span class="preview-index">EXP. 001</span>
+          </div>
+          <div class="card-copy"><div><span class="card-type">3D OBJECT</span><h3>Órbita gravitacional</h3><p>Una esfera con volumen, luz especular y anillos en distintos planos. Reacciona al movimiento del cursor.</p></div><button class="code-trigger" data-code="orbit" aria-label="Ver código de Órbita gravitacional">Ver código <b>↗</b></button></div>
         </article>
-        <article data-entrada="1">
-          <a class="proyecto" href="https://mazosam69-source.github.io/CANELA/Login/index.html">
-            <div class="vista panel">
-              <img src="https://mazosam69-source.github.io/LogiCode/img/canela.webp" width="1265" height="816" alt="Panel de CANELA con el inventario aún sin conectar" loading="lazy">
-            </div>
-            <div class="ficha">
-              <p class="rotulo">Inventario · En construcción</p>
-              <h3>CANELA</h3>
-              <p>Estoy desarrollando un inventario para restaurantes. Ya diseñé el panel y el modelo de datos. Falta conectarlos para consultar existencias y vencimientos.</p>
-              <span class="enlace">Ver proyecto ↗</span>
-            </div>
-          </a>
+        <article class="effect-card" data-category="scroll" data-name="parallax profundidad capas">
+          <div class="preview preview-depth" data-demo="depth"><div class="depth-back"></div><div class="depth-mid"></div><div class="depth-front">DEPTH<br>IS A FEELING</div><span class="preview-tag">LAYERED PARALLAX</span></div>
+          <div class="card-copy"><div><span class="card-type">SCROLL / DEPTH</span><h3>Capas de profundidad</h3><p>Planos que se separan para crear una sensación de cámara y espacio.</p></div><button class="code-trigger" data-code="depth">Ver código <b>↗</b></button></div>
         </article>
-        <article data-entrada="2">
-          <a class="proyecto" href="https://mazosam69-source.github.io/CATALOGOPRO/catalogo-pro.html">
-            <div class="vista catalogo-pro" aria-hidden="true">
-              <div class="prototipo">
-                <div class="prototipo-cabecera">
-                  <span>CATÁLOGO PRO</span>
-                  <b>Carrito 0</b>
-                </div>
-                <div class="prototipo-portada">
-                  <div class="prototipo-presentacion">
-                    <span>NUEVA COLECCIÓN · 2026</span>
-                    <strong>Estilo que<br>deja huella.</strong>
-                  </div>
-                  <div class="prototipo-oferta">
-                    <span>Selección semanal</span>
-                    <strong>30% OFF</strong>
-                  </div>
-                </div>
-                <div class="prototipo-categorias">
-                  <b>Todos</b><span>Camisas</span><span>Jeans</span><span>Calzado</span>
-                </div>
-                <div class="prototipo-productos">
-                  <strong>Productos</strong>
-                  <span>Filtros por talla, color y precio</span>
-                </div>
-              </div>
-            </div>
-            <div class="ficha">
-              <p class="rotulo">Catálogo de moda · Tienda en línea</p>
-              <h3>Catálogo Pro</h3>
-              <p>Solicite una pagina web Interactiva para su negocio de ropa, comida, spa, calzado, etc. con filtros por categoría, precio, disponibilidad, talla y color, además de carrito de compra.</p>
-              <span class="enlace">Ver proyecto ↗</span>
-            </div>
-          </a>
+        <article class="effect-card" data-category="type" data-name="tipografia cinetica texto">
+          <div class="preview preview-type" data-demo="type"><span class="kinetic-word">MOVE<span>.</span></span><span class="type-orbit">TYPE IN MOTION</span><span class="preview-tag">KINETIC TYPE</span></div>
+          <div class="card-copy"><div><span class="card-type">TYPOGRAPHY</span><h3>Tipografía cinética</h3><p>Letras de gran escala, contraste y movimiento que convierten el texto en protagonista.</p></div><button class="code-trigger" data-code="type">Ver código <b>↗</b></button></div>
+        </article>
+        <article class="effect-card" data-category="ui" data-name="tarjeta tilt 3d hover">
+          <div class="preview preview-tilt"><div class="tilt-demo"><span>VOL. 04</span><strong>Beyond<br>the flat.</strong><small>MOVE YOUR POINTER ↗</small></div><span class="preview-tag">POINTER / TILT</span></div>
+          <div class="card-copy"><div><span class="card-type">MICRO INTERACTION</span><h3>Tarjeta con tilt 3D</h3><p>Perspectiva reactiva al puntero con una inclinación contenida y brillo dinámico.</p></div><button class="code-trigger" data-code="tilt">Ver código <b>↗</b></button></div>
+        </article>
+        <article class="effect-card" data-category="canvas" data-name="particulas campo luz canvas">
+          <div class="preview preview-particles"><canvas class="card-particles" aria-hidden="true"></canvas><span class="preview-tag">CANVAS / PARTICLES</span><span class="particle-caption">MATTER / ENERGY</span></div>
+          <div class="card-copy"><div><span class="card-type">GENERATIVE VISUAL</span><h3>Campo de partículas</h3><p>Un sistema de puntos que responde a la posición del puntero y crea conexiones.</p></div><button class="code-trigger" data-code="particles">Ver código <b>↗</b></button></div>
+        </article>
+        <article class="effect-card" data-category="ui" data-name="boton magnetico magnetic">
+          <div class="preview preview-magnetic"><button class="magnet-demo magnetic">COME CLOSER <span>↗</span></button><span class="preview-tag">MAGNETIC BUTTON</span></div>
+          <div class="card-copy"><div><span class="card-type">MICRO INTERACTION</span><h3>Botón magnético</h3><p>El control se acerca suavemente al cursor sin perder su área real de interacción.</p></div><button class="code-trigger" data-code="magnetic">Ver código <b>↗</b></button></div>
+        </article>
+        <article class="effect-card" data-category="scroll" data-name="reveal mascara clip path">
+          <div class="preview preview-reveal"><div class="reveal-shape"><span>REVEAL<br>THE FORM</span></div><span class="preview-tag">CLIP-PATH REVEAL</span></div>
+          <div class="card-copy"><div><span class="card-type">SCROLL / TRANSITION</span><h3>Máscara expansiva</h3><p>Una forma que se abre y revela contenido mediante recorte y escala.</p></div><button class="code-trigger" data-code="reveal">Ver código <b>↗</b></button></div>
+        </article>
+        <article class="effect-card" data-category="canvas" data-name="ondas fluidas shader glow">
+          <div class="preview preview-waves"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div><span class="preview-tag">FLUID / LIGHT FIELD</span></div>
+          <div class="card-copy"><div><span class="card-type">VISUAL EXPERIMENT</span><h3>Ondas de luz</h3><p>Bandas luminosas superpuestas que simulan energía y movimiento fluido.</p></div><button class="code-trigger" data-code="waves">Ver código <b>↗</b></button></div>
+        </article>
+        <article class="effect-card wide" data-category="3d" data-name="escena cubo prismas perspectiva">
+          <div class="preview preview-cubes"><div class="cube cube-a"><i></i></div><div class="cube cube-b"><i></i></div><div class="cube cube-c"><i></i></div><span class="preview-tag">CSS TRANSFORMS / 3D SPACE</span><span class="cube-caption">FORM / SPACE / LIGHT</span></div>
+          <div class="card-copy"><div><span class="card-type">3D COMPOSITION</span><h3>Prismas en suspensión</h3><p>Geometría flotante con caras translúcidas, perspectiva y rotación en varios ejes.</p></div><button class="code-trigger" data-code="cubes">Ver código <b>↗</b></button></div>
         </article>
       </div>
-      <article id="catalogos" class="demostracion" data-entrada="0">
-        <div>
-          <p class="rotulo">Demostración interactiva</p>
-          <h3>Catálogo de LogiCode</h3>
-          <p>En los catálogos de ropa trabajé con tallas, colores y carritos de compra. Aquí puedes probar el buscador y armar una lista con mis servicios para pedir una cotización por correo.</p>
-        </div>
-        <a class="boton oscuro" href="catalogo-pro.html">Armar una cotización ↗</a>
-      </article>
+      <p class="empty-state" id="empty-state" hidden>No encontramos efectos con ese nombre. Prueba otra búsqueda.</p>
     </section>
 
-    <section id="servicios" class="seccion columnas" aria-labelledby="titulo-servicios">
-      <div>
-        <h2 id="titulo-servicios">Servicios</h2>
-        <a class="enlace" href="catalogo-pro.html">Armar mi cotización ↗</a>
-      </div>
-      <div class="servicios">
-        <details open>
-          <summary>Páginas para negocios</summary>
-          <p>Si siempre te preguntan qué haces y dónde pueden ver tu trabajo, te preparo una página con tus servicios, fotos y una forma directa de contactarte.</p>
-        </details>
-        <details>
-          <summary>Catálogos y pedidos</summary>
-          <p>Si envías las mismas fotos por chat todos los días, puedo reunirlas en un catálogo. Tu cliente filtra, elige y te pasa el pedido por WhatsApp.</p>
-        </details>
-        <details>
-          <summary>Ajustes para celular</summary>
-          <p>Si tu página ya existe, puedo revisar contigo dónde se corta un texto, qué fotos tardan en cargar o qué botones cuestan tocar y corregir esos detalles.</p>
-        </details>
+    <section class="cinema" id="escena">
+      <div class="cinema-sticky">
+        <div class="cinema-glow"></div><div class="cinema-ring ring-one"></div><div class="cinema-ring ring-two"></div>
+        <div class="cinema-object"><div class="cinema-core"></div><div class="core-light"></div></div>
+        <div class="cinema-copy"><p class="eyebrow">02 / SCROLL CHOREOGRAPHY</p><h2>El scroll<br>es el <em>playhead.</em></h2><p>Una escena. Un objeto. Una transformación que avanza y retrocede contigo.</p></div>
+        <div class="cinema-counter"><span id="scene-progress">00</span><small> / 100</small></div>
+        <div class="cinema-caption">SCROLL TO CONTROL THE SCENE</div>
       </div>
     </section>
 
-    <section id="nosotros" class="seccion columnas" aria-labelledby="titulo-personal">
-      <h2 id="titulo-personal">Sobre mí</h2>
-      <div class="personal">
-        <p>LogiCode es el nombre con el que firmo mis proyectos. Empecé escribiendo HTML a mano. Hoy, antes de abrir el editor, me pregunto qué vino a buscar la persona que entra a la página.</p>
-        <p>En un catálogo, puede ser encontrar una talla. En CANELA, saber qué lote está por vencer. Eso me ayuda a decidir qué va primero en la pantalla.</p>
-        <p>Trabajo con HTML, CSS y JavaScript. Para CANELA también he usado MySQL.</p>
-        <details>
-          <summary>Otras ideas en las que estoy trabajando</summary>
-          <p><strong>Agenda para barberías · En diseño.</strong> Estoy definiendo cómo elegir un barbero y calcular los horarios disponibles según la duración de cada corte.</p>
-          <p><strong>Menú interactivo · Idea.</strong> Me gustaría que al escanear un QR se pudiera explorar un plato en 3D y acercarse a cada ingrediente.</p>
-        </details>
-      </div>
-    </section>
-
-    <section id="contacto" class="seccion contacto" aria-labelledby="titulo-contacto">
-      <h2 id="titulo-contacto">¿Qué tienes <em>en mente?</em></h2>
-      <p>Cuéntame qué vendes y qué te gustaría que tus clientes pudieran hacer en tu página.</p>
-      <div class="acciones">
-        <a class="correo" href="mailto:softwarelogicode@gmail.com">softwarelogicode@gmail.com</a>
-        <button type="button" id="copiar-correo" hidden>Copiar correo</button>
-      </div>
-      <p role="status" id="aviso"></p>
-      <!-- Pendiente editar dirección. Pendiente editar número de teléfono y WhatsApp.
-           Pendiente editar ciudad y horario de atención. Publicar solo con autorización. -->
+    <section class="manifesto section-wrap" id="metodo">
+      <div><p class="eyebrow">03 / THE METHOD</p><h2>No acumular efectos.<br><em>Entenderlos.</em></h2></div>
+      <div class="manifesto-copy"><p>Este laboratorio sirve para explorar ideas y convertirlas en herramientas. Cada pieza debe poder vivir por sí sola, sin depender de toda la página.</p><div class="method-steps"><span><b>01</b> EXPLORAR</span><span><b>02</b> DESMONTAR</span><span><b>03</b> REUTILIZAR</span></div><p class="small-note">La biblioteca crecerá con nuevos experimentos, controles de intensidad, variaciones y ejemplos de integración.</p></div>
     </section>
   </main>
-  <footer class="pie contenedor">
-    <a class="marca" href="#inicio"><img src="https://mazosam69-source.github.io/LogiCode/img/logo/logicode.svg" width="44" height="32" alt="">LogiCode</a>
-    <a class="volver" href="#inicio">Volver arriba ↑</a>
-  </footer>
+
+  <footer class="footer"><a class="wordmark" href="#top"><span class="mark">L<span>/</span></span> LOGICODE <small>LAB</small></a><span>AN OPEN PLAYGROUND FOR THE WEB.</span><a href="#top">BACK TO TOP ↑</a></footer>
+
+  <dialog class="code-dialog" id="code-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><div><p class="eyebrow">SOURCE / EXPERIMENT</p><h2 id="dialog-title">Código del efecto</h2></div><button class="dialog-close" id="dialog-close" aria-label="Cerrar">×</button></div>
+    <p class="dialog-description" id="dialog-description"></p>
+    <pre><code id="code-content"></code></pre>
+    <div class="dialog-actions"><span>Fragmento base · Adaptar al proyecto</span><button class="pill-button" id="copy-code">Copiar código ↗</button></div>
+  </dialog>
 </body>
 </html>
