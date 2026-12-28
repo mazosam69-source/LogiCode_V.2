@@ -57,10 +57,13 @@
         if (object && !reduce) object.style.transform = `rotateX(${p*270-35}deg) rotateY(${p*540}deg) scale(${.65+p*.65}) translateY(${Math.sin(p*Math.PI)*-25}px)`;
       }
       // Cada tarjeta tiene su propio tramo de recorrido: la escena gana profundidad al entrar y salir.
+      const depthAngles = {orbita:28,cubo:18,glass:10,parallax:7,product:20,type:8,liquid:22,tilt:12,particles:8,reveal:5,tunnel:12,scrollobject:16};
       document.querySelectorAll(".effect-card").forEach(card => {
         const r = card.getBoundingClientRect();
         const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
         card.style.setProperty("--card-progress", p.toFixed(3));
+        card.style.setProperty("--card-tilt", ((p-.5)*(depthAngles[card.dataset.effect]||10)).toFixed(2)+"deg");
+        card.style.setProperty("--card-depth", (p*8).toFixed(2)+"px");
       });
     });
   }
