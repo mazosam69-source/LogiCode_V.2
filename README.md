@@ -1,71 +1,82 @@
-# LogiCode Lab — Catálogo de efectos visuales
+# LogiCode Visual Lab — Laboratorio de experiencias web 3D
 
-LogiCode V.2 es un laboratorio de efectos web. Su página principal funciona como un catálogo vertical: la persona recorre una experiencia larga y encuentra cada efecto representado y animado directamente en su tarjeta.
+LogiCode V.2 es un laboratorio experimental de interfaces web inmersivas y componentes visuales reutilizables. No es un portafolio comercial ni una colección de capturas: el objetivo es probar interacciones que puedan extraerse y adaptarse a sitios de marcas, tiendas, productos y servicios.
 
-No es un portafolio comercial. La bienvenida de ejemplo usa el nombre ficticio «Joyería Pepito» para mostrar cómo se puede personalizar una entrada para una tienda, marca o negocio real.
+## Experiencia principal
 
-## Recorrido de la página
+La página abre directamente con **«Bienvenido a tu marca»**. La bienvenida es el primer contacto visual, utiliza una escena tridimensional real creada con Three.js y conserva un ejemplo editable: «Joyería Pepito». El texto y el nombre de marca son HTML real para que puedan personalizarse y seguir siendo accesibles.
 
-1. **Apertura 3D:** cristal geométrico, órbitas, luz y profundidad.
-2. **Bienvenida cinematográfica:** sección sticky que revela «Bienvenido a tu marca» y el nombre de ejemplo mientras se avanza con el scroll.
-3. **Catálogo vertical:** doce tarjetas con demostraciones visuales en vivo.
-4. **Cierre:** remate visual y regreso al inicio.
+Después, el visitante encuentra un menú espacial 3D que se puede girar con mouse o dedo, seleccionar y utilizar para navegar hacia los experimentos. Los botones HTML debajo del canvas proporcionan una alternativa accesible sin depender del WebGL.
 
-## Efectos incluidos
+## Experimentos de la página
 
-- Órbita gravitacional con esfera y anillos 3D.
-- Prisma multidimensional con seis caras CSS.
-- Materia translúcida con reflejos y blur.
-- Parallax de paisaje ligado al desplazamiento.
-- Producto en suspensión con iluminación y plataforma.
-- Tipografía cinética.
-- Geometría líquida animada.
-- Tarjeta con inclinación 3D reactiva al puntero.
-- Campo generativo de partículas en Canvas.
-- Máscara cinematográfica vinculada al scroll.
-- Portal de profundidad con marcos 3D.
-- Objeto tridimensional controlado por scroll, reversible al subir.
-- Cursor flotante contextual para escritorio, con etiqueta que cambia según el elemento explorado.
-- Controles de activación y reinicio en las doce tarjetas; cada botón modifica el comportamiento visual de su experimento.
-- Respuesta visual al toque y profundidad 3D en cada tarjeta según su progreso de scroll.
+1. Órbita gravitacional: composición orbital y profundidad.
+2. Prisma multidimensional: geometría facetada y reflejos.
+3. Materia líquida: formas orgánicas y deformación visual.
+4. Campo de energía: partículas Canvas reactivas al puntero y al toque.
+5. Producto en suspensión: presentación visual de producto.
+6. Tipografía cinética: perspectiva y movimiento tipográfico.
+7. Portal de profundidad: planos, perspectiva y transición.
+8. Objeto por capas: separación y ensamblaje visual.
+9. Secuencia cinematográfica: composición que responde al recorrido.
 
-## Archivos principales
+Los experimentos de tarjeta combinan CSS 3D y Canvas. La bienvenida y el menú espacial son escenas WebGL reales con Three.js. No se presenta una animación CSS como si fuera un modelo 3D físico ni se afirma que todos los experimentos sean modelos GLB.
 
-- `index.html`: recorrido completo de una sola página y las doce demostraciones.
-- `css/laboratorio.css`: identidad visual, tarjetas, geometría 3D, responsive y movimiento reducido.
-- `js/laboratorio.js`: bienvenida vinculada al scroll, progreso 3D por tarjeta, controles de interacción, cursor flotante, parallax, revelado, objeto controlado por scroll, Canvas y tilt.
+## Arquitectura
 
-Los experimentos anteriores del catálogo independiente se conservan en sus archivos separados.
+- `index.html`: bienvenida al inicio, navegación, catálogo y cierre.
+- `css/laboratorio.css`: sistema visual, responsive, demostraciones, estados activos y movimiento reducido.
+- `js/laboratorio.js`: escenas Three.js, menú 3D con raycasting, interacción por puntero, progreso de scroll, partículas, controles y animaciones GSAP opcionales.
 
-## Skills consultadas y aplicadas
+### Dependencias externas fijadas
 
-- `awwwards-portfolio-motion`: objeto 3D de apertura, profundidad, composición y movimiento.
-- `cinematic-scroll-websites`: scroll como línea de tiempo reversible y escenas sticky.
-- `animaciones-inmersivas`: efectos protagonistas vinculados al recorrido, sin bloquear el scroll.
-- `mobile-first`: composición móvil específica y simplificación de geometría.
-- `css-ordenado`: organización por bloques visuales y responsive.
-- `visual-quality-review`: revisión de jerarquía, contraste, consistencia y legibilidad, adaptada al propósito del laboratorio.
+- Three.js `0.180.0` mediante ES module import map.
+- GSAP y ScrollTrigger `3.13.0` para animaciones de entrada cuando están disponibles.
+- Google Fonts: Manrope, Space Grotesk y DM Mono.
 
-## Personalizar la bienvenida
+La página es estática y compatible con GitHub Pages; no necesita servidor Node ni proceso de build para publicarse. Las dependencias se cargan desde CDN, por lo que el modo 3D requiere conexión a Internet. Si WebGL no está disponible, el contenido HTML sigue presente y se muestra el aviso de modo ligero.
 
-En `index.html`, dentro de `.welcome-content`, reemplaza:
-- «BIENVENIDO» por el saludo que quieras.
-- «A TU MARCA.» por el nombre del negocio.
-- «Joyería Pepito» por el nombre real del establecimiento.
+## Interacciones
 
-El nombre es texto HTML, no una imagen, por lo que se puede cambiar libremente.
+- Bienvenida: objeto 3D responde al puntero y al desplazamiento.
+- Menú espacial: arrastrar para girar, tocar un nodo para entrar, usar los botones accesibles para navegar y restablecer la vista.
+- Tarjetas: controles para activar y reiniciar variaciones visuales; la posición del puntero modifica el foco de luz y el scroll actualiza el progreso local.
+- Campo de partículas: responde a mouse y toque.
+- Anclas: mantienen el desplazamiento nativo del navegador.
 
-## Criterios técnicos
+## Personalizar «Bienvenido a tu marca»
 
-- El scroll del navegador sigue siendo nativo; no se captura ni se bloquea.
-- Cada tarjeta tiene un control para activar y reiniciar una variación visual específica.
-- El cursor flotante solo aparece en equipos con puntero fino; en móvil se priorizan los controles táctiles.
-- La escena sticky y las transformaciones avanzan y retroceden con el scroll.
-- Las reacciones al cursor se limitan a dispositivos con puntero fino.
-- Canvas limita el DPR, pausa cuando no está visible y respeta la pestaña oculta.
-- Se respeta `prefers-reduced-motion`.
-- El diseño se adapta a pantallas pequeñas.
+Editar en `index.html`:
+- El saludo dentro de `#welcome-title`.
+- El nombre de marca dentro de `.brand-name`.
+- La descripción dentro de `.welcome-description`.
 
-## Validación pendiente
+El objeto principal se construye por código en `initWelcome()` dentro de `js/laboratorio.js`. Para cambiar geometría, color, intensidad de luz o escala, ajustar sus parámetros sin reemplazar el texto HTML.
 
-Los cambios están guardados en GitHub. Hace falta una revisión visual real en navegador, probar el recorrido de subida y bajada en móvil y escritorio, y revisar consola y rendimiento antes de dar la experiencia por terminada.
+## Skills y referencias aplicadas
+
+Se consultaron las skills existentes de `Mis-Skills`: `animaciones-inmersivas`, `cinematic-scroll-websites`, `awwwards-portfolio-motion`, `menu-3d-realista`, `visual-quality-review`, `mobile-first`, `css-ordenado` y `javascript-modular`. Se añadieron guías especializadas para Three.js/WebGL, GLSL, navegación espacial 3D y auditoría visual.
+
+Referencias técnicas y de implementación:
+- [Three.js](https://threejs.org/docs/)
+- [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- [Open 3D Skills](https://github.com/Moh4696/open-3d-skills) — skills para escenas, scroll films, rigs, vistas explotadas y comprobación de sitios.
+- [Threejs Awesome Graphics Agent Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills)
+- [Ringston Three.js + GSAP](https://github.com/yashsarode45/Ringston-Three-JS-GSAP)
+- [Scroll 3D Landing](https://github.com/dinukamj/scroll-3d-landing)
+- [Fizzi 3D Website](https://github.com/codedalex/Fizzi-3D-Website)
+
+Las referencias se estudian como patrones; no se copian automáticamente sus activos, diseños ni código. Comprobar licencia y atribución antes de reutilizar cualquier recurso de terceros.
+
+## Accesibilidad y rendimiento
+
+- Scroll nativo; no se captura la rueda ni se bloquea la salida de una escena.
+- DPR del renderer limitado a 1.5 y render pausado cuando la escena está fuera de pantalla o la pestaña oculta.
+- Alternativa de navegación HTML para el menú 3D.
+- Interacciones con puntero y toque; controles explícitos para activar estados.
+- Se respeta `prefers-reduced-motion` y el contenido textual permanece disponible.
+- Las escenas no cargan modelos externos pesados; la geometría principal se genera en el navegador.
+
+## Estado de validación
+
+Cambios guardados en GitHub. La implementación se revisó estáticamente durante la edición. **Pendiente de validación visual en navegador real**: probar selección por raycasting, gestos táctiles en varios dispositivos, errores de consola, red, FPS y recuperación de WebGL antes de considerar la experiencia completamente validada.
