@@ -73,7 +73,7 @@ footer{padding:30px 6vw;border-top:1px solid var(--line);display:flex;align-item
 .demo-type .type-lines{rotate:var(--card-tilt,0deg)}
 .demo-liquid .liquid-blob{rotate:var(--card-tilt,0deg)}
 .demo-tilt .tilt-card{rotate:var(--card-tilt,0deg)}
-.demo-particles canvas{transform:perspective(700px) rotateX(calc((var(--card-progress) - .5)*8deg)) scale(1.04)}
+.demo-particles canvas{transform:perspective(700px) rotateX(var(--card-tilt,0deg)) scale(1.04)}
 .demo-reveal .reveal-frame{rotate:var(--card-tilt,0deg)}
 .demo-tunnel .tunnel-space{rotate:var(--card-tilt,0deg)}
 .demo-scrollobject .scroll-object{rotate:calc((var(--card-progress) - .5)*16deg)}
