@@ -28,3 +28,37 @@ footer{padding:30px 6vw;border-top:1px solid var(--line);display:flex;align-item
 .card-enter{opacity:0;transform:translateY(48px) scale(.985);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .card-enter.card-visible{opacity:1;transform:translateY(0) scale(1)}
 @media(prefers-reduced-motion:reduce){.card-enter{opacity:1;transform:none;transition:none}}
+
+
+/* INTERACTION LAB — controles, cursor flotante y respuesta por scroll */
+.demo{isolation:isolate;--card-progress:0;--touch-x:50%;--touch-y:50%}
+.demo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--touch-x) var(--touch-y),#a9f7ff35,transparent 32%);opacity:calc(.12 + var(--card-progress)*.32);mix-blend-mode:screen;transition:opacity .25s}
+.demo-action{position:absolute;z-index:5;right:18px;top:16px;min-height:38px;padding:0 13px;border:1px solid #c6faff77;border-radius:30px;background:#080d19b8;color:#dffcff;font:8px var(--mono);letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(12px);transition:background .25s,border-color .25s,transform .25s}
+.demo-action:hover,.demo-action:focus-visible{background:#70dce633;border-color:var(--cyan);transform:translateY(-2px);outline:2px solid transparent;box-shadow:0 0 24px #76e8ee44}
+.demo-action:active{transform:scale(.96)}
+.demo.is-engaged .demo-action{background:#76e8ee1c;border-color:var(--cyan);color:#fff}
+.demo.tap-flash::after{animation:demoTapFlash .65s ease-out}
+@keyframes demoTapFlash{0%{opacity:1}100%{opacity:0}}
+.demo-orbit.is-engaged .orbit-system{animation-duration:2.2s;filter:drop-shadow(0 0 24px #76e8ee)}
+.demo-cube.is-engaged .cube3d{animation-duration:3s;filter:drop-shadow(0 0 28px #a58bff)}
+.demo-glass.is-engaged .glass-panel{transform:rotateY(-18deg) rotateX(8deg) scale(1.08);box-shadow:0 0 70px #76e8ee66,inset 0 0 35px #fff3}
+.demo-parallax.is-engaged .parallax-scene{transform:scale(1.18) rotateX(12deg)!important;filter:saturate(1.5)}
+.demo-product.is-engaged .product-object{animation-duration:1.8s;filter:drop-shadow(0 0 32px #76e8ee)}
+.demo-type.is-engaged .type-lines{transform:scale(1.12) skewX(-9deg);filter:drop-shadow(0 0 20px #76e8ee)}
+.demo-liquid.is-engaged .liquid-blob{animation-duration:2s;filter:saturate(1.8) brightness(1.25)}
+.demo-tilt.is-engaged .tilt-card{transform:perspective(700px) rotateX(18deg) rotateY(28deg) translateZ(35px) scale(1.12);box-shadow:0 40px 90px #000b,0 0 35px #76e8ee66}
+.demo-particles.is-engaged canvas{filter:brightness(1.8) saturate(1.5)}
+.demo-reveal.is-engaged .reveal-art{clip-path:inset(0 0 0 0)!important;transform:scale(1.08)}
+.demo-tunnel.is-engaged .tunnel-space{transform:rotateX(22deg) scale(1.25);filter:brightness(1.6)}
+.demo-scrollobject.is-engaged .scroll-object{filter:drop-shadow(0 0 35px #76e8ee);scale:1.18}
+.demo .glass-panel,.demo .parallax-scene,.demo .type-lines,.demo .reveal-art{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s,clip-path .8s}
+.floating-cursor{position:fixed;z-index:50;top:0;left:0;width:12px;height:12px;pointer-events:none;will-change:transform;mix-blend-mode:screen}
+.cursor-core{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#c8ffff;box-shadow:0 0 16px #76e8ee,0 0 35px #76e8ee88;transition:transform .2s}
+.cursor-label{position:absolute;left:16px;top:-8px;padding:5px 8px;border:1px solid #9cecff55;border-radius:20px;background:#080b15d9;color:#dffcff;font:7px var(--mono);letter-spacing:.12em;white-space:nowrap;opacity:0;transform:translateX(-5px);transition:opacity .2s,transform .2s}
+.floating-cursor.is-over .cursor-core{transform:scale(2.4);background:#83f4ff88}
+.floating-cursor.is-over .cursor-label{opacity:1;transform:translateX(0)}
+.floating-cursor.is-pressed .cursor-core{transform:scale(3.2);background:#fff}
+.effect-card .demo{transform:translateZ(calc(var(--card-progress)*8px))}
+@media(hover:none),(pointer:coarse){.floating-cursor{display:none}.demo-action{right:12px;top:12px;min-height:42px}}
+@media(max-width:600px){.demo-action{font-size:7px;padding:0 10px;min-height:42px}.demo::after{opacity:.22}}
+@media(prefers-reduced-motion:reduce){.floating-cursor{display:none}.demo-action,.demo .glass-panel,.demo .parallax-scene,.demo .type-lines,.demo .reveal-art{transition:none}.demo.tap-flash::after{animation:none}}
