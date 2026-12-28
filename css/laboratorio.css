@@ -76,7 +76,7 @@ footer{padding:30px 6vw;border-top:1px solid var(--line);display:flex;align-item
 .demo-particles canvas{transform:perspective(700px) rotateX(var(--card-tilt,0deg)) scale(1.04)}
 .demo-reveal .reveal-frame{rotate:var(--card-tilt,0deg)}
 .demo-tunnel .tunnel-space{rotate:var(--card-tilt,0deg)}
-.demo-scrollobject .scroll-object{rotate:calc((var(--card-progress) - .5)*16deg)}
+.demo-scrollobject .scroll-object{rotate:var(--card-tilt,0deg)}
 @media(prefers-reduced-motion:reduce){
   .demo-orbit .orbit-system,.demo-cube .cube-scene,.demo-glass .glass-panel,.demo-parallax .parallax-scene,.demo-product .product-object,.demo-type .type-lines,.demo-liquid .liquid-blob,.demo-tilt .tilt-card,.demo-particles canvas,.demo-reveal .reveal-frame,.demo-tunnel .tunnel-space,.demo-scrollobject .scroll-object{rotate:0deg;transform:none}
 }
