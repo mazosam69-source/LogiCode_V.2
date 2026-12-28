@@ -11,11 +11,23 @@ import * as THREE from "three";
   const progressBar=$("#progress-bar");
   const cards=[...document.querySelectorAll(".experiment-card")];
   let scrollPending=false;
+  const introSection=$("#intro-lg");
+  const introStage=$(".brand-intro-stage");
+  const introLabel=$("#intro-progress-label");
+  function updateBrandIntro(){
+    if(!introSection||!introStage)return;
+    const rect=introSection.getBoundingClientRect();
+    const travel=Math.max(1,introSection.offsetHeight-innerHeight);
+    const progress=clamp(-rect.top/travel);
+    introStage.style.setProperty("--intro-progress",progress.toFixed(4));
+    if(introLabel)introLabel.textContent=progress<.34?"01 / 03 — THE SIGNATURE":progress<.82?"02 / 03 — FOLLOW THE LINE":"03 / 03 — YOUR BRAND";
+  }
   function updateScroll(){
     if(scrollPending)return;
     scrollPending=true;
     requestAnimationFrame(()=>{
       scrollPending=false;
+      updateBrandIntro();
       const max=document.documentElement.scrollHeight-innerHeight;
       if(progressBar)progressBar.style.width=(max>0?scrollY/max*100:0)+"%";
       cards.forEach(card=>{
