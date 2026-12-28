@@ -1,0 +1,129 @@
+/* Catálogo y revisión de la solicitud */
+.interior { padding: clamp(2rem, 5vw, 5rem) 0; }
+.interior h1 { font-size: clamp(2.4rem, 5.5vw, 4.8rem); margin-bottom: 1.25rem; }
+.introduccion { color: var(--secundario); font-size: 1.125rem; }
+
+.catalogo {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.interior button {
+  min-height: 44px;
+  padding: .4rem 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.interior button:hover { color: var(--azul); }
+.acceso-seleccion, .volver-lista {
+  display: block;
+  padding: .7rem 0;
+  color: var(--azul);
+  font-weight: 700;
+}
+
+.acceso-seleccion {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: .85rem;
+  border-bottom: 1px solid var(--linea);
+  background: var(--papel);
+}
+
+.catalogo section input, .catalogo section button { scroll-margin-top: 4rem; }
+.buscador, .revision label { font-weight: 700; }
+
+.buscador input, textarea {
+  display: block;
+  width: 100%;
+  margin: .6rem 0 1rem;
+  padding: .8rem 1rem;
+  background: white;
+  border: 1px solid #81858c;
+  border-radius: .45rem;
+  font-weight: 400;
+}
+
+#filtros, .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+#filtros button {
+  border: 1px solid #a6a8a8;
+  border-radius: 2rem;
+  padding: .45rem .9rem;
+  text-decoration: none;
+}
+
+#filtros button[aria-pressed="true"] {
+  color: white;
+  background: var(--tinta);
+  border-color: var(--tinta);
+}
+
+#resultados { display: inline-block; margin: 1.3rem 1rem .85rem 0; color: var(--secundario); }
+#lista { border-bottom: 1px solid var(--linea); }
+
+#lista label {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--linea);
+  color: var(--secundario);
+  cursor: pointer;
+}
+
+#lista input {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: .2rem 0 0;
+  accent-color: var(--azul);
+}
+
+#lista strong { display: block; font-size: 1.25rem; color: var(--tinta); }
+#lista label:hover strong, #lista input:checked + span strong { color: var(--azul); }
+
+.seleccion { padding: clamp(1.25rem, 2.5vw, 2rem); background: #e4ecff; border-radius: .85rem; }
+.seleccion h2 { margin-bottom: 1rem; font-size: 2rem; }
+.seleccion ul { margin: .75rem 0; padding: 0; }
+
+.seleccion li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #bfcae3;
+}
+
+.seleccion li button { min-width: 44px; font-size: 1.6rem; text-decoration: none; }
+#revisar { display: flex; margin-top: 1.4rem; }
+#vaciar { display: block; margin: .5rem auto; }
+.aviso { font-size: .925rem; color: #344368; }
+
+.revision { max-width: 46rem; }
+textarea { resize: vertical; }
+.acciones { gap: 1.5rem; margin: 1.5rem 0 1rem; }
+
+@media (min-width: 52rem) {
+  .acceso-seleccion, .volver-lista { display: none; }
+  .catalogo { grid-template-columns: minmax(0, 1.8fr) minmax(19rem, 1fr); gap: 6%; }
+}
+
+@media (min-width: 52rem) and (min-height: 46rem) {
+  .seleccion { position: sticky; top: 1rem; }
+}
+
+@supports not (aspect-ratio: 1) {
+  #filtros button, .acciones > * { margin: 0 .45rem .45rem 0; }
+  #lista input { margin-right: .8rem; }
+}
