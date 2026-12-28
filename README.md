@@ -1,56 +1,66 @@
-# LogiCode Lab — Laboratorio de efectos visuales
+# LogiCode Lab — Catálogo de efectos visuales
 
-LogiCode V.2 evoluciona como un laboratorio experimental de efectos web. No es un portafolio comercial: es una colección para explorar, desmontar, probar y reutilizar recursos visuales en proyectos distintos.
+LogiCode V.2 es un laboratorio de efectos web. Su página principal funciona como un catálogo vertical: la persona recorre una experiencia larga y encuentra cada efecto representado y animado directamente en su tarjeta.
 
-## Colección inicial
+No es un portafolio comercial. La bienvenida de ejemplo usa el nombre ficticio «Joyería Pepito» para mostrar cómo se puede personalizar una entrada para una tienda, marca o negocio real.
 
-- **3D:** esfera con órbitas, perspectiva y composición de prismas.
-- **Scroll cinematográfico:** escena sticky cuyo objeto, escala y anillos responden al progreso de desplazamiento y retroceden al subir.
-- **Tipografía cinética:** texto de gran formato con ritmo y transformación.
-- **Microinteracciones:** tarjetas tilt y controles magnéticos para puntero fino.
-- **Canvas:** campo de partículas con conexiones y respuesta al cursor.
-- **Transiciones:** máscara expansiva y ondas de luz.
+## Recorrido de la página
 
-## Estructura
+1. **Apertura 3D:** cristal geométrico, órbitas, luz y profundidad.
+2. **Bienvenida cinematográfica:** sección sticky que revela «Bienvenido a tu marca» y el nombre de ejemplo mientras se avanza con el scroll.
+3. **Catálogo vertical:** doce tarjetas con demostraciones visuales en vivo.
+4. **Cierre:** remate visual y regreso al inicio.
 
-- `index.html`: portada del laboratorio, biblioteca, escena cinematográfica y visor de fragmentos.
-- `css/laboratorio.css`: sistema visual, composiciones, demos, responsive y movimiento reducido.
-- `js/laboratorio.js`: Canvas, filtros, búsqueda, interacciones, progreso de escena y visor de código.
-- `catalogo-pro.html` y sus recursos: experimento anterior conservado como página independiente.
+## Efectos incluidos
 
-## Cómo probarlo
+- Órbita gravitacional con esfera y anillos 3D.
+- Prisma multidimensional con seis caras CSS.
+- Materia translúcida con reflejos y blur.
+- Parallax de paisaje ligado al desplazamiento.
+- Producto en suspensión con iluminación y plataforma.
+- Tipografía cinética.
+- Geometría líquida animada.
+- Tarjeta con inclinación 3D reactiva al puntero.
+- Campo generativo de partículas en Canvas.
+- Máscara cinematográfica vinculada al scroll.
+- Portal de profundidad con marcos 3D.
+- Objeto tridimensional controlado por scroll, reversible al subir.
 
-Abre el repositorio con VS Code y ejecuta `index.html` usando Live Server. El diseño base y los efectos CSS funcionan sin librerías externas. Las tipografías se cargan desde Google Fonts; si no hay conexión, se usan fuentes de respaldo.
+## Archivos principales
 
-## Cómo reutilizar un efecto
+- `index.html`: recorrido completo de una sola página y las doce demostraciones.
+- `css/laboratorio.css`: identidad visual, tarjetas, geometría 3D, responsive y movimiento reducido.
+- `js/laboratorio.js`: bienvenida vinculada al scroll, parallax, revelado, objeto controlado por scroll, Canvas y tilt.
 
-1. Abre la biblioteca y pulsa **Ver código** en el experimento.
-2. Copia el fragmento base.
-3. Adapta clases, colores, tamaños, distancias y activadores a tu proyecto.
-4. Conserva las alternativas para móvil, teclado y movimiento reducido.
-5. No copies todo el laboratorio si solo necesitas una pieza.
+Los experimentos anteriores del catálogo independiente se conservan en sus archivos separados.
 
-Los fragmentos son puntos de partida didácticos, no componentes universales listos para producción. Cada efecto debe probarse dentro del contexto donde se vaya a integrar.
+## Skills consultadas y aplicadas
 
-## Skills aplicadas como guía
+- `awwwards-portfolio-motion`: objeto 3D de apertura, profundidad, composición y movimiento.
+- `cinematic-scroll-websites`: scroll como línea de tiempo reversible y escenas sticky.
+- `animaciones-inmersivas`: efectos protagonistas vinculados al recorrido, sin bloquear el scroll.
+- `mobile-first`: composición móvil específica y simplificación de geometría.
+- `css-ordenado`: organización por bloques visuales y responsive.
+- `visual-quality-review`: revisión de jerarquía, contraste, consistencia y legibilidad, adaptada al propósito del laboratorio.
 
-- `awwwards-portfolio-motion`: composición de portada, objeto 3D, profundidad, movimiento y jerarquía visual.
-- `cinematic-scroll-websites`: escenas reversibles controladas por el scroll, ritmo visual y narrativa por tramos.
-- `animaciones-inmersivas`: profundidad, interacción, alternativas táctiles y validación de movimiento.
-- `javascript-modular`: responsabilidades separadas, eventos inicializados una sola vez y código organizado.
-- `visual-quality-review`: revisión de legibilidad, consistencia, responsive y propósito visual, adaptada al laboratorio.
-- `css-ordenado` y `mobile-first`: organización de estilos y composición adaptable.
+## Personalizar la bienvenida
 
-La skill `menu-3d-realista` no se aplica directamente: está especializada en modelos gastronómicos y fichas de ingredientes. Sus criterios de geometría, interacción 3D y rendimiento pueden servir cuando el laboratorio incorpore un visor de modelos GLB real.
+En `index.html`, dentro de `.welcome-content`, reemplaza:
+- «BIENVENIDO» por el saludo que quieras.
+- «A TU MARCA.» por el nombre del negocio.
+- «Joyería Pepito» por el nombre real del establecimiento.
 
-## Accesibilidad y rendimiento
+El nombre es texto HTML, no una imagen, por lo que se puede cambiar libremente.
 
+## Criterios técnicos
+
+- El scroll del navegador sigue siendo nativo; no se captura ni se bloquea.
+- La escena sticky y las transformaciones avanzan y retroceden con el scroll.
+- Las reacciones al cursor se limitan a dispositivos con puntero fino.
+- Canvas limita el DPR, pausa cuando no está visible y respeta la pestaña oculta.
 - Se respeta `prefers-reduced-motion`.
-- Los efectos dependientes del cursor se limitan a dispositivos con puntero fino.
-- El scroll permanece nativo; la escena no captura ni bloquea la rueda.
-- Canvas limita la densidad de píxeles y pausa el dibujo cuando sale de pantalla o la pestaña queda oculta.
-- La estructura conserva contenido legible sin depender de animaciones.
+- El diseño se adapta a pantallas pequeñas.
 
-## Estado de validación
+## Validación pendiente
 
-Se crearon la nueva portada, la hoja de estilos y el JavaScript de la primera colección. La comprobación de código estática no sustituye una revisión visual real: falta probar en navegador, revisar consola y medir rendimiento en móvil y escritorio.
+Los cambios están guardados en GitHub. Hace falta una revisión visual real en navegador, probar el recorrido de subida y bajada en móvil y escritorio, y revisar consola y rendimiento antes de dar la experiencia por terminada.
