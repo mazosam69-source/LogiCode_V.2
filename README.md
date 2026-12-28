@@ -3,19 +3,26 @@
 Nueva versión de la experiencia web de LogiCode. Este repositorio se desarrolla de forma independiente: el repositorio original `mazosam69-source/LogiCode` se consulta como referencia y no se modifica.
 
 ## Tecnologías
-- HTML semántico, CSS responsive y JavaScript modular por responsabilidades.
-- Three.js para la escena 3D interactiva.
-- GSAP y ScrollTrigger para animaciones ligadas al desplazamiento.
-- Tipografías DM Sans y Fraunces; identidad cromática conservada: `#faf9f5`, `#151719`, `#164bdf`.
+- HTML semántico, CSS responsive y JavaScript.
+- GSAP 3 + ScrollTrigger para coreografía de entrada y animaciones ligadas al desplazamiento.
+- CSS 3D para la órbita de marca, objetos tecnológicos flotantes, perspectiva y profundidad.
+- Tipografías DM Mono, DM Sans y Manrope.
+
+## Dirección de movimiento
+La experiencia combina dos referencias estudiadas: el hero 3D, la iluminación, las entradas escalonadas y la profundidad del proyecto Awwwards Portfolio; y el enfoque de narrativa reversible controlada por scroll de Cinematic Scroll. La implementación se adapta a la identidad y contenido de LogiCode, sin copiar sus marcas ni sus recursos.
 
 ## Estructura
-- `index.html`: contenido y estructura.
-- `css/style.css`: identidad visual, layout y responsive.
-- `js/main.js`: interacciones, animaciones y escena 3D.
+- `index.html`: contenido, navegación y escena orbital.
+- `css/style.css`: estilos base y responsive.
+- `css/motion.css`: capa visual 3D, iluminación y transiciones.
+- `js/main.js`: interacciones, GSAP y ScrollTrigger.
 - `img/logicode.svg`: marca SVG.
 
 ## Desarrollo
-Abre `index.html` con un servidor local (por ejemplo, Live Server). Three.js y GSAP se cargan desde CDN; para ver las animaciones y el computador 3D se necesita conexión a internet. Si WebGL no está disponible, el contenido textual sigue siendo accesible.
+Abre `index.html` con un servidor local (por ejemplo, Live Server). GSAP y ScrollTrigger se cargan desde CDN; para ver las animaciones se necesita conexión a internet. Si el navegador no carga GSAP, el contenido sigue siendo accesible.
+
+## Accesibilidad y rendimiento
+Se respeta `prefers-reduced-motion`, se simplifica la composición en pantallas pequeñas y se desactiva el cursor personalizado en dispositivos táctiles. La escena 3D principal está construida con CSS para evitar exigir WebGL en equipos modestos.
 
 ## Estado
-Primera base implementada: hero orbital, navegación móvil, secciones de proyectos/servicios, escena 3D interactiva y animaciones de scroll. La siguiente iteración debe afinar la coreografía cinematográfica, portar el modelo detallado del computador del proyecto original y validar rendimiento en móviles de gama baja.
+Integrada la órbita 3D de marca, los nodos de tecnología, la entrada coreografiada, el desplazamiento con parallax, el progreso de lectura y las transiciones GSAP en proyectos, servicios y contacto. Pendiente de validación visual en navegadores y dispositivos físicos.
