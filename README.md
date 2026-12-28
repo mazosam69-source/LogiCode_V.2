@@ -1,29 +1,56 @@
-# LogiCode V.2
+# LogiCode Lab — Laboratorio de efectos visuales
 
-Segunda versión independiente del sitio original de LogiCode. La estructura, el contenido, los textos, la paleta, las tipografías y la composición del portafolio se trasladaron desde el sitio original para conservar su identidad visual. El repositorio original no se modifica.
+LogiCode V.2 evoluciona como un laboratorio experimental de efectos web. No es un portafolio comercial: es una colección para explorar, desmontar, probar y reutilizar recursos visuales en proyectos distintos.
 
-## Tecnologías
-- HTML semántico y CSS responsive.
-- Tipografías originales DM Sans y Fraunces.
-- Three.js para el computador 3D interactivo que ya tenía el portafolio.
-- GSAP + ScrollTrigger para entradas, profundidad, parallax y animaciones vinculadas al desplazamiento.
-- CSS 3D para perspectiva, órbitas, volumen, iluminación y sombras.
+## Colección inicial
 
-## Archivos principales
-- `index.html`: portafolio original trasladado, con su contenido y secciones.
-- `catalogo-pro.html`: catálogo y cotización originales.
-- `css/base.css` y `css/portafolio.css`: estilos originales.
-- `css/motion.css`: capa adicional de profundidad 3D y efectos cinematográficos.
-- `js/computador-3d.js`: escena interactiva original del computador.
-- `js/entradas.js` y `js/portafolio.js`: interacciones originales.
-- `js/motion.js`: animaciones GSAP y ScrollTrigger.
-- Las imágenes, el logotipo, las fuentes y el archivo Three.js se sirven desde los recursos del repositorio original para mantenerlos idénticos sin duplicar binarios.
+- **3D:** esfera con órbitas, perspectiva y composición de prismas.
+- **Scroll cinematográfico:** escena sticky cuyo objeto, escala y anillos responden al progreso de desplazamiento y retroceden al subir.
+- **Tipografía cinética:** texto de gran formato con ritmo y transformación.
+- **Microinteracciones:** tarjetas tilt y controles magnéticos para puntero fino.
+- **Canvas:** campo de partículas con conexiones y respuesta al cursor.
+- **Transiciones:** máscara expansiva y ondas de luz.
 
-## Movimiento y apariencia
-Se conserva el fondo claro, el azul original `#164bdf`, la tipografía DM Sans/Fraunces, el contenido, la navegación y las tarjetas del portafolio. La nueva capa añade perspectiva marcada, órbitas tridimensionales, sombras, iluminación azul, elevación de tarjetas, parallax del computador y animaciones de entrada y scroll.
+## Estructura
 
-## Desarrollo
-Abre `index.html` con un servidor local (por ejemplo, Live Server). GSAP, ScrollTrigger y Three.js se cargan desde CDN/recursos públicos, por lo que se necesita conexión a internet para las animaciones y recursos remotos.
+- `index.html`: portada del laboratorio, biblioteca, escena cinematográfica y visor de fragmentos.
+- `css/laboratorio.css`: sistema visual, composiciones, demos, responsive y movimiento reducido.
+- `js/laboratorio.js`: Canvas, filtros, búsqueda, interacciones, progreso de escena y visor de código.
+- `catalogo-pro.html` y sus recursos: experimento anterior conservado como página independiente.
 
-## Accesibilidad y validación
-Se respeta `prefers-reduced-motion`. El computador mantiene su alternativa estática cuando WebGL no está disponible. Se verificaron los enlaces principales, la inclusión de scripts y hojas de estilo, y el balance de llaves CSS/JS. Falta una revisión visual real en navegador y dispositivos físicos.
+## Cómo probarlo
+
+Abre el repositorio con VS Code y ejecuta `index.html` usando Live Server. El diseño base y los efectos CSS funcionan sin librerías externas. Las tipografías se cargan desde Google Fonts; si no hay conexión, se usan fuentes de respaldo.
+
+## Cómo reutilizar un efecto
+
+1. Abre la biblioteca y pulsa **Ver código** en el experimento.
+2. Copia el fragmento base.
+3. Adapta clases, colores, tamaños, distancias y activadores a tu proyecto.
+4. Conserva las alternativas para móvil, teclado y movimiento reducido.
+5. No copies todo el laboratorio si solo necesitas una pieza.
+
+Los fragmentos son puntos de partida didácticos, no componentes universales listos para producción. Cada efecto debe probarse dentro del contexto donde se vaya a integrar.
+
+## Skills aplicadas como guía
+
+- `awwwards-portfolio-motion`: composición de portada, objeto 3D, profundidad, movimiento y jerarquía visual.
+- `cinematic-scroll-websites`: escenas reversibles controladas por el scroll, ritmo visual y narrativa por tramos.
+- `animaciones-inmersivas`: profundidad, interacción, alternativas táctiles y validación de movimiento.
+- `javascript-modular`: responsabilidades separadas, eventos inicializados una sola vez y código organizado.
+- `visual-quality-review`: revisión de legibilidad, consistencia, responsive y propósito visual, adaptada al laboratorio.
+- `css-ordenado` y `mobile-first`: organización de estilos y composición adaptable.
+
+La skill `menu-3d-realista` no se aplica directamente: está especializada en modelos gastronómicos y fichas de ingredientes. Sus criterios de geometría, interacción 3D y rendimiento pueden servir cuando el laboratorio incorpore un visor de modelos GLB real.
+
+## Accesibilidad y rendimiento
+
+- Se respeta `prefers-reduced-motion`.
+- Los efectos dependientes del cursor se limitan a dispositivos con puntero fino.
+- El scroll permanece nativo; la escena no captura ni bloquea la rueda.
+- Canvas limita la densidad de píxeles y pausa el dibujo cuando sale de pantalla o la pestaña queda oculta.
+- La estructura conserva contenido legible sin depender de animaciones.
+
+## Estado de validación
+
+Se crearon la nueva portada, la hoja de estilos y el JavaScript de la primera colección. La comprobación de código estática no sustituye una revisión visual real: falta probar en navegador, revisar consola y medir rendimiento en móvil y escritorio.
