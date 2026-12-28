@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de servicios | LogiCode</title>
+  <meta name="description" content="Elige qué necesitas para tu página o catálogo y prepara una solicitud de cotización con LogiCode.">
+  <link rel="icon" href="https://mazosam69-source.github.io/LogiCode/img/logo/logicode.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/catalogo-pro.css">
+  <script defer src="js/servicios.js"></script>
+  <script defer src="js/catalogo-pro.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#productos">Saltar a los servicios</a>
+  <header class="cabecera contenedor">
+    <a class="marca" href="index.html"><img src="https://mazosam69-source.github.io/LogiCode/img/logo/logicode.svg" width="44" height="32" alt="">LogiCode</a>
+    <a class="volver" href="index.html#catalogos">← Portafolio</a>
+  </header>
+  <main class="contenedor interior">
+    <h1>Arma tu <em>cotización.</em></h1>
+    <p class="introduccion">Elige lo que necesitas. Con esa lista te puedo proponer un alcance y un precio.</p>
+    <noscript>Para armar una lista, activa JavaScript. También puedes escribirme al correo del pie de página.</noscript>
+    <div id="productos" class="catalogo" hidden>
+      <section aria-label="Servicios de LogiCode">
+        <a class="acceso-seleccion" id="ir-seleccion" href="#seleccion">Ver selección ↓</a>
+        <label class="buscador">Buscar servicios
+          <input type="search" id="busqueda" placeholder="Catálogo, WhatsApp…">
+        </label>
+        <div id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+        <p id="resultados" role="status"></p>
+        <button id="limpiar" type="button" hidden>Limpiar filtros</button>
+        <div id="lista"></div>
+      </section>
+      <aside id="seleccion" tabindex="-1" class="seleccion" aria-labelledby="titulo-seleccion">
+        <h2 id="titulo-seleccion">Tu selección</h2>
+        <p id="vacio">Agrega un servicio para empezar.</p>
+        <ul id="escogidos"></ul>
+        <a class="boton" id="revisar" href="admin.html" hidden>Revisar solicitud →</a>
+        <button id="vaciar" type="button" hidden>Vaciar selección</button>
+        <p class="aviso" role="status" id="estado"></p>
+        <a class="volver-lista" href="#productos">Volver a los servicios ↑</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="pie contenedor">
+    <a class="correo" href="mailto:softwarelogicode@gmail.com">softwarelogicode@gmail.com</a>
+    <a class="volver" href="index.html">Volver a LogiCode</a>
+  </footer>
+</body>
+</html>
