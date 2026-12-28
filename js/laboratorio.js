@@ -183,7 +183,7 @@ import * as THREE from "three";
     }
     document.querySelectorAll("[data-menu-target]").forEach(button=>button.addEventListener("click",()=>selectOption(button.dataset.menuTarget)));
     const reset=$("#menu-reset"),next=$("#menu-next");
-    reset?.addEventListener("click",()=>{rotationX=0;rotationY=0;group.rotation.set(0,0,0);if(status)status.textContent="VIEW RESET";});
+    reset?.addEventListener("click",()=>{rotationX=0;rotationY=0;group.rotation.set(0,0,0);if(reduceMotion)renderer.render(scene,camera);if(status)status.textContent="VIEW RESET";});
     next?.addEventListener("click",()=>selectOption(options[(activeIndex+1)%options.length].id));
 
     canvas.addEventListener("pointerdown",event=>{
