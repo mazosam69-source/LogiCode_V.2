@@ -56,6 +56,12 @@
         const object = scrollObject.querySelector(".scroll-object");
         if (object && !reduce) object.style.transform = `rotateX(${p*270-35}deg) rotateY(${p*540}deg) scale(${.65+p*.65}) translateY(${Math.sin(p*Math.PI)*-25}px)`;
       }
+      // Cada tarjeta tiene su propio tramo de recorrido: la escena gana profundidad al entrar y salir.
+      document.querySelectorAll(".effect-card").forEach(card => {
+        const r = card.getBoundingClientRect();
+        const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
+        card.style.setProperty("--card-progress", p.toFixed(3));
+      });
     });
   }
   addEventListener("scroll", updateScroll, {passive:true});
@@ -75,6 +81,72 @@
     }, {threshold:.08});
     cards.forEach(card => { card.classList.add("card-enter"); observer.observe(card); });
   } else cards.forEach(card => card.classList.add("card-visible"));
+
+  // INTERACTION LAB / FLOATING CURSOR
+  // Controles reales por tarjeta: cada demo puede activarse y reiniciarse con ratón, toque o teclado.
+  const actionLabels = {
+    orbita:"CAMBIAR ÓRBITA", cubo:"ROTAR EL PRISMA", glass:"ACTIVAR REFLEJOS",
+    parallax:"CAMBIAR PERSPECTIVA", product:"GIRAR PRODUCTO", type:"REVELAR TEXTO",
+    liquid:"MUTAR GEOMETRÍA", tilt:"AMPLIAR PROFUNDIDAD", particles:"PULSAR ENERGÍA",
+    reveal:"ABRIR MÁSCARA", tunnel:"ENTRAR AL PORTAL", scrollobject:"CAMBIAR ÓRBITA"
+  };
+  cards.forEach(card => {
+    const demo = card.querySelector(".demo");
+    if (!demo) return;
+    const action = document.createElement("button");
+    action.type = "button";
+    action.className = "demo-action";
+    action.textContent = actionLabels[card.dataset.effect] || "INTERACTUAR";
+    action.setAttribute("aria-pressed", "false");
+    action.setAttribute("aria-label", action.textContent);
+    demo.append(action);
+    action.addEventListener("click", () => {
+      const active = demo.classList.toggle("is-engaged");
+      action.setAttribute("aria-pressed", String(active));
+      action.textContent = active ? "REINICIAR ↺" : actionLabels[card.dataset.effect];
+      action.setAttribute("aria-label", action.textContent);
+      demo.classList.remove("tap-flash");
+      void demo.offsetWidth;
+      demo.classList.add("tap-flash");
+    });
+    // En pantallas táctiles, tocar la escena también deja una respuesta visual.
+    demo.addEventListener("pointerdown", event => {
+      if (event.target.closest(".demo-action")) return;
+      demo.style.setProperty("--touch-x", ((event.clientX-demo.getBoundingClientRect().left)/demo.clientWidth*100)+"%");
+      demo.style.setProperty("--touch-y", ((event.clientY-demo.getBoundingClientRect().top)/demo.clientHeight*100)+"%");
+      demo.classList.add("tap-flash");
+    }, {passive:true});
+    demo.addEventListener("animationend", event => {
+      if (event.animationName === "demoTapFlash") demo.classList.remove("tap-flash");
+    });
+  });
+
+  // Cursor flotante con seguimiento suave, etiqueta contextual y pulso al hacer clic.
+  if (finePointer && !reduce) {
+    const cursor = document.createElement("div");
+    cursor.className = "floating-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.innerHTML = '<span class="cursor-core"></span><span class="cursor-label">EXPLORE</span>';
+    document.body.append(cursor);
+    let cx = innerWidth/2, cy = innerHeight/2, tx = cx, ty = cy, cursorFrame = 0;
+    const moveCursor = () => {
+      cx += (tx-cx)*.18; cy += (ty-cy)*.18;
+      cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      if (Math.abs(tx-cx)+Math.abs(ty-cy)>.2) cursorFrame=requestAnimationFrame(moveCursor);
+      else cursorFrame=0;
+    };
+    addEventListener("pointermove", event => {
+      tx=event.clientX; ty=event.clientY;
+      if (!cursorFrame) cursorFrame=requestAnimationFrame(moveCursor);
+      const target=event.target.closest("a,button,.demo,.welcome-stage");
+      cursor.classList.toggle("is-over",!!target);
+      const label=target?.classList.contains("demo")?"DRAG / TAP":target?.tagName==="BUTTON"?"ACTIVATE":target?.tagName==="A"?"OPEN":"EXPLORE";
+      cursor.querySelector(".cursor-label").textContent=label;
+    }, {passive:true});
+    addEventListener("pointerdown",()=>cursor.classList.add("is-pressed"));
+    addEventListener("pointerup",()=>cursor.classList.remove("is-pressed"));
+    addEventListener("blur",()=>{cursor.classList.remove("is-over","is-pressed");});
+  }
 
   // Tarjeta 3D reactiva al puntero, sin exigir hover en pantallas táctiles.
   if (finePointer && !reduce) {
