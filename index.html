@@ -33,6 +33,29 @@
   </header>
 
   <main>
+    <section class="brand-intro" id="intro-lg" aria-label="Introducción animada del logotipo LogiCode">
+      <div class="brand-intro-stage">
+        <div class="brand-intro-grid" aria-hidden="true"></div>
+        <div class="brand-intro-caption"><span>LOGICODE / CREATIVE TECHNOLOGY</span><span>SCROLL TO BEGIN</span></div>
+        <svg class="brand-intro-art" viewBox="0 0 1000 1000" role="img" aria-labelledby="lg-title lg-desc">
+          <title id="lg-title">Logotipo LG dibujado con una línea</title>
+          <desc id="lg-desc">Una línea luminosa dibuja las letras L y G y continúa en una cinta que guía hacia la experiencia.</desc>
+          <defs>
+            <linearGradient id="lg-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be9f2"/><stop offset=".52" stop-color="#a995ff"/><stop offset="1" stop-color="#f0a0ff"/></linearGradient>
+            <filter id="lg-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g fill="none" stroke="url(#lg-gradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#lg-glow)">
+            <path class="lg-stroke lg-letter-l" pathLength="1" d="M365 325 V575 H485"/>
+            <path class="lg-stroke lg-letter-g" pathLength="1" d="M625 390 C590 330 520 300 455 320 C375 345 340 430 360 505 C380 580 455 615 525 590 C585 568 615 515 610 455 H520"/>
+          </g>
+          <path class="lg-ribbon" pathLength="1" d="M520 455 C690 455 760 535 670 620 C580 705 345 640 300 760 C260 870 430 900 535 825 C625 760 700 820 650 1000" fill="none" stroke="url(#lg-gradient)" stroke-width="5" stroke-linecap="round" filter="url(#lg-glow)"/>
+          <circle class="lg-ribbon-point" cx="520" cy="455" r="7" fill="#8be9f2"/>
+        </svg>
+        <div class="brand-intro-wordmark"><span>LOGI</span><em>CODE</em><small>DESIGN THE EXPERIENCE</small></div>
+        <div class="brand-intro-scroll"><span>SCROLL TO UNFOLD</span><i></i></div>
+        <div class="brand-intro-progress"><span id="intro-progress-label">01 / 03 — THE SIGNATURE</span><b><i></i></b></div>
+      </div>
+    </section>
     <section class="welcome" id="bienvenida" aria-labelledby="welcome-title">
       <canvas class="welcome-canvas" id="welcome-canvas" aria-hidden="true"></canvas>
       <div class="welcome-grid" aria-hidden="true"></div>
